@@ -9,9 +9,9 @@
 }
 
 body {
-    font-family: 'Atkinson Hyperlegible', sans-serif;
-    background: #f4f6fb;
-    color: #1c2554;
+    font-family: 'Figtree', sans-serif;
+    background: #f6f1f8;
+    color: #35103f;
     line-height: 1.6;
 }
 
@@ -19,7 +19,7 @@ body {
    NAVBAR
    ============================================ */
 .navbar {
-    background: #1c2554;
+    background: #35103f;
     padding: 15px 0;
     position: sticky;
     top: 0;
@@ -52,7 +52,7 @@ body {
 }
 
 .logo span {
-    color: #f2b134;
+    color: #ff6b3d;
 }
 
 .nav-links {
@@ -63,7 +63,7 @@ body {
 }
 
 .nav-links a {
-    color: #c9cfee;
+    color: #e4d8ea;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s;
@@ -72,7 +72,7 @@ body {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #f2b134;
+    color: #ff6b3d;
 }
 
 .mobile-menu {
@@ -110,7 +110,7 @@ body {
 }
 
 .btn-dashboard {
-    background: #3b4cca;
+    background: #6d2580;
     color: white;
     border: none;
     padding: 6px 16px;
@@ -122,14 +122,14 @@ body {
 }
 
 .btn-dashboard:hover {
-    background: #2e3ba6;
+    background: #571c66;
 }
 
 /* ============================================
    HERO SECTION
    ============================================ */
 .hero {
-    background: linear-gradient(135deg, #1c2554 0%, #3b4cca 100%);
+    background: linear-gradient(135deg, #35103f 0%, #6d2580 100%);
     color: white;
     padding: 100px 20px;
     text-align: center;
@@ -151,12 +151,12 @@ body {
 }
 
 .hero h1 .highlight {
-    color: #f2b134;
+    color: #ff6b3d;
 }
 
 .hero p {
     font-size: 20px;
-    color: #c9cfee;
+    color: #e4d8ea;
     margin-bottom: 30px;
     max-width: 600px;
     margin-left: auto;
@@ -181,12 +181,12 @@ body {
 }
 
 .btn-primary {
-    background: #f2b134;
+    background: #ff6b3d;
     color: white;
 }
 
 .btn-primary:hover {
-    background: #d99a1e;
+    background: #e8552a;
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
 }
@@ -199,7 +199,7 @@ body {
 
 .btn-secondary:hover {
     background: white;
-    color: #1c2554;
+    color: #35103f;
     transform: translateY(-2px);
 }
 
@@ -221,7 +221,7 @@ body {
     text-align: center;
     font-size: 36px;
     margin-bottom: 50px;
-    color: #1c2554;
+    color: #35103f;
 }
 
 .features-grid {
@@ -252,7 +252,7 @@ body {
 .feature-card h3 {
     font-size: 20px;
     margin-bottom: 10px;
-    color: #1c2554;
+    color: #35103f;
 }
 
 .feature-card p {
@@ -265,14 +265,14 @@ body {
    ============================================ */
 .popular-courses {
     padding: 80px 20px;
-    background: #eef1fa;
+    background: #f1e8f4;
 }
 
 .popular-courses h2 {
     text-align: center;
     font-size: 36px;
     margin-bottom: 50px;
-    color: #1c2554;
+    color: #35103f;
 }
 
 .course-grid {
@@ -304,7 +304,7 @@ body {
 .course-card h3 {
     font-size: 18px;
     margin-bottom: 8px;
-    color: #1c2554;
+    color: #35103f;
 }
 
 .course-card p {
@@ -314,7 +314,7 @@ body {
 }
 
 .course-card .btn {
-    background: #3b4cca;
+    background: #6d2580;
     color: white;
     padding: 8px 20px;
     border-radius: 6px;
@@ -326,15 +326,15 @@ body {
 }
 
 .course-card .btn:hover {
-    background: #2e3ba6;
+    background: #571c66;
 }
 
 /* ============================================
    FOOTER
    ============================================ */
 footer {
-    background: #1c2554;
-    color: #c9cfee;
+    background: #35103f;
+    color: #e4d8ea;
     padding: 50px 20px 20px;
 }
 
@@ -368,20 +368,20 @@ footer {
 }
 
 .footer-section ul li a {
-    color: #c9cfee;
+    color: #e4d8ea;
     text-decoration: none;
     transition: color 0.3s;
 }
 
 .footer-section ul li a:hover {
-    color: #f2b134;
+    color: #ff6b3d;
 }
 
 .footer-bottom {
     text-align: center;
     padding-top: 20px;
-    border-top: 1px solid #2b377a;
-    color: #8b93c0;
+    border-top: 1px solid #571c66;
+    color: #a88bb3;
     font-size: 14px;
 }
 
@@ -393,7 +393,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #1c2554 0%, #3b4cca 100%);
+    background: linear-gradient(135deg, #35103f 0%, #6d2580 100%);
     padding: 20px;
 }
 
@@ -412,12 +412,12 @@ footer {
 }
 
 .auth-container .logo span {
-    color: #3b4cca;
+    color: #6d2580;
 }
 
 .auth-container h2 {
     text-align: center;
-    color: #1c2554;
+    color: #35103f;
     margin-bottom: 25px;
 }
 
@@ -437,23 +437,23 @@ footer {
 .auth-container select {
     width: 100%;
     padding: 12px;
-    border: 2px solid #dce1f0;
+    border: 2px solid #e4d8ea;
     border-radius: 8px;
     font-size: 16px;
     transition: border-color 0.3s;
-    font-family: 'Atkinson Hyperlegible', sans-serif;
+    font-family: 'Figtree', sans-serif;
 }
 
 .auth-container input:focus,
 .auth-container select:focus {
     outline: none;
-    border-color: #3b4cca;
+    border-color: #6d2580;
 }
 
 .auth-container .btn {
     width: 100%;
     padding: 14px;
-    background: #3b4cca;
+    background: #6d2580;
     color: white;
     border: none;
     border-radius: 8px;
@@ -464,7 +464,7 @@ footer {
 }
 
 .auth-container .btn:hover {
-    background: #2e3ba6;
+    background: #571c66;
 }
 
 .auth-container .btn:disabled {
@@ -480,7 +480,7 @@ footer {
 }
 
 .auth-container .toggle-link a {
-    color: #3b4cca;
+    color: #6d2580;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -506,7 +506,7 @@ footer {
 
 .dashboard-sidebar {
     width: 250px;
-    background: #1c2554;
+    background: #35103f;
     color: white;
     padding: 20px;
     position: fixed;
@@ -523,7 +523,7 @@ footer {
 .dashboard-sidebar .logo {
     font-size: 20px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #2b377a;
+    border-bottom: 1px solid #571c66;
     margin-bottom: 20px;
 }
 
@@ -544,7 +544,7 @@ footer {
 
 .dashboard-sidebar nav ul li:hover,
 .dashboard-sidebar nav ul li.active {
-    background: #2b377a;
+    background: #571c66;
 }
 
 .dashboard-sidebar nav ul li a {
@@ -590,7 +590,7 @@ footer {
 
 .stat-card h3 {
     font-size: 32px;
-    color: #1c2554;
+    color: #35103f;
 }
 
 .stat-card p {
@@ -620,7 +620,7 @@ footer {
         top: 70px;
         left: 0;
         width: 100%;
-        background: #1c2554;
+        background: #35103f;
         padding: 20px;
         gap: 15px;
     }
@@ -706,7 +706,7 @@ footer {
    UTILITY CLASSES
    ============================================ */
 .text-center { text-align: center; }
-.text-green { color: #3b4cca; }
+.text-green { color: #6d2580; }
 .text-red { color: #c73e5a; }
 .text-muted { color: #5d6480; }
 .mt-20 { margin-top: 20px; }
@@ -743,10 +743,10 @@ footer {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #3b4cca;
+    background: #6d2580;
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #2e3ba6;
+    background: #571c66;
 }

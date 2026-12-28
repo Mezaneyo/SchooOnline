@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #eef1fa; }
+        body { font-family: 'Figtree', sans-serif; background: #f1e8f4; }
 
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #1c2554;
+            background: #35103f;
             color: white;
             position: fixed;
             top: 0;
@@ -22,8 +22,8 @@
             z-index: 1000;
             transition: transform 0.3s ease;
         }
-        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #2b377a; }
-        .sidebar .logo span { color: #f2b134; }
+        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #571c66; }
+        .sidebar .logo span { color: #ff6b3d; }
         .sidebar nav ul { list-style: none; padding-top: 15px; }
         .sidebar nav ul li {
             padding: 10px 14px;
@@ -33,7 +33,7 @@
             transition: all 0.3s;
             font-size: 14px;
         }
-        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #2b377a; }
+        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #571c66; }
         .sidebar nav ul li .icon { margin-right: 10px; }
         .sidebar nav ul li a { color: white; text-decoration: none; display: block; }
 
@@ -49,12 +49,12 @@
         }
         .header h1 { font-size: 22px; }
         .header-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .btn { background: #3b4cca; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn { background: #6d2580; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
         .btn:hover { opacity: 0.85; }
         .btn-danger { background: #c73e5a; }
         .btn-warning { background: #ffc107; color: #333; }
         .btn-sm { padding: 4px 12px; font-size: 12px; }
-        .btn-primary { background: #3b4cca; }
+        .btn-primary { background: #6d2580; }
         .btn-success { background: #1f8a70; }
 
         .stats-grid {
@@ -69,7 +69,7 @@
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        .stat-card h3 { font-size: 28px; color: #1c2554; }
+        .stat-card h3 { font-size: 28px; color: #35103f; }
         .stat-card p { color: #5d6480; font-size: 13px; }
         .stat-card .icon { font-size: 24px; }
 
@@ -85,7 +85,7 @@
 
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         table th, table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
-        table th { background: #f4f6fb; font-weight: 600; }
+        table th { background: #f6f1f8; font-weight: 600; }
 
         .live-badge {
             background: #c73e5a;
@@ -99,7 +99,7 @@
 
         .menu-toggle {
             display: none;
-            background: #1c2554;
+            background: #35103f;
             color: white;
             border: none;
             padding: 8px 15px;
@@ -150,13 +150,13 @@
             padding: 8px 12px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-family: 'Figtree', sans-serif;
             font-size: 14px;
         }
         .modal-content textarea { min-height: 80px; }
         .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
         .modal-actions button { padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .btn-save { background: #3b4cca; color: white; }
+        .btn-save { background: #6d2580; color: white; }
         .btn-cancel { background: #6c757d; color: white; }
 
         .success-msg, .error-msg { padding: 10px; border-radius: 6px; margin: 10px 0; display: none; font-size: 14px; }
@@ -205,8 +205,8 @@
             .header-right { width: 100%; justify-content: space-between; }
         }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=2">
 </head>
 <body>
 
@@ -237,7 +237,7 @@
     <div class="header">
         <div style="display:flex; align-items:center; gap:10px;">
             <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰</button>
-            <h1 id="pageTitle">📊 Dashboard</h1>
+            <h1 id="pageTitle">Dashboard</h1>
         </div>
         <div class="header-right">
             <span id="teacherName" style="font-weight:500;"></span>
@@ -258,11 +258,11 @@
             <div class="stat-card"><div class="icon">📹</div><h3 id="liveSessions">0</h3><p>Live Sessions</p></div>
         </div>
         <div class="section">
-            <h2>📋 Recent Activity</h2>
+            <h2>Recent Activity</h2>
             <div id="recentActivity"><p style="color:#767d99;">Loading...</p></div>
         </div>
         <div class="section">
-            <h2>📢 Recent Announcements</h2>
+            <h2>Recent Announcements</h2>
             <div id="recentAnnouncements"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -271,7 +271,7 @@
     <div id="tab-announcements" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📢 Announcements</h2>
+                <h2>Announcements</h2>
                 <button class="btn" onclick="openModal('announcementModal')">+ Post Announcement</button>
             </div>
             <div id="announcementsList"><p style="color:#767d99;">Loading...</p></div>
@@ -281,7 +281,7 @@
     <!-- MESSAGES -->
     <div id="tab-messages" class="tab-content">
         <div class="section">
-            <h2>💬 Messages from Students</h2>
+            <h2>Messages from Students</h2>
             <div id="messagesList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -290,20 +290,20 @@
     <div id="tab-live" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📹 Live Classes</h2>
+                <h2>Live Classes</h2>
                 <button class="btn" onclick="openModal('liveModal')">+ Go Live Now</button>
             </div>
             <div id="liveList"><p style="color:#767d99;">Loading...</p></div>
         </div>
         <div class="section">
             <div class="section-header">
-                <h2>🖊️ Interactive Whiteboard</h2>
+                <h2>Interactive Whiteboard</h2>
                 <button class="btn btn-primary" onclick="openModal('whiteboardModal')">+ Start Whiteboard</button>
             </div>
             <div id="whiteboardList"><p style="color:#767d99;">No active whiteboard sessions</p></div>
         </div>
         <div class="section">
-            <h2>📹 Recorded Sessions</h2>
+            <h2>Recorded Sessions</h2>
             <div id="recordingsList"><p style="color:#767d99;">No recordings saved</p></div>
         </div>
     </div>
@@ -312,7 +312,7 @@
     <div id="tab-lessons" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📖 My Lessons</h2>
+                <h2>My Lessons</h2>
                 <button class="btn" onclick="openModal('lessonModal')">+ Create Lesson</button>
             </div>
             <div id="lessonList"><p style="color:#767d99;">Loading...</p></div>
@@ -323,7 +323,7 @@
     <div id="tab-assignments" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📝 Assignments</h2>
+                <h2>Assignments</h2>
                 <button class="btn" onclick="openModal('assignmentModal')">+ Create Assignment</button>
             </div>
             <div id="assignmentList"><p style="color:#767d99;">Loading...</p></div>
@@ -334,7 +334,7 @@
     <div id="tab-quizzes" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>🧪 Quizzes</h2>
+                <h2>Quizzes</h2>
                 <button class="btn" onclick="openModal('quizModal')">+ Create Quiz</button>
             </div>
             <div id="quizList"><p style="color:#767d99;">Loading...</p></div>
@@ -344,7 +344,7 @@
     <!-- Q&A -->
     <div id="tab-qa" class="tab-content">
         <div class="section">
-            <h2>❓ Student Questions</h2>
+            <h2>Student Questions</h2>
             <div id="qaList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -353,7 +353,7 @@
     <div id="tab-forums" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>💬 Class Forums</h2>
+                <h2>Class Forums</h2>
                 <button class="btn" onclick="openModal('forumModal')">+ Create Forum</button>
             </div>
             <div id="forumList"><p style="color:#767d99;">Loading...</p></div>
@@ -363,7 +363,7 @@
     <!-- STUDENTS -->
     <div id="tab-students" class="tab-content">
         <div class="section">
-            <h2>👨‍🎓 My Students</h2>
+            <h2>‍🎓 My Students</h2>
             <div id="studentTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -371,7 +371,7 @@
     <!-- ATTENDANCE -->
     <div id="tab-attendance" class="tab-content">
         <div class="section">
-            <h2>📅 Attendance</h2>
+            <h2>Attendance</h2>
             <div id="attendanceTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -380,7 +380,7 @@
     <div id="tab-grades" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📈 Grades</h2>
+                <h2>Grades</h2>
                 <button class="btn" onclick="openModal('gradeModal')">+ Add Grade</button>
             </div>
             <div id="gradesTable"><p style="color:#767d99;">Loading...</p></div>
@@ -395,7 +395,7 @@
 <!-- ANNOUNCEMENT MODAL -->
 <div id="announcementModal" class="modal">
     <div class="modal-content">
-        <h2>📢 Post Announcement</h2>
+        <h2>Post Announcement</h2>
         <div class="form-group"><label>Title *</label><input type="text" id="annTitle" placeholder="Announcement title"></div>
         <div class="form-group"><label>Content *</label><textarea id="annContent" rows="4" placeholder="Write your announcement..."></textarea></div>
         <div class="form-group"><label>Target</label>
@@ -415,7 +415,7 @@
 <!-- LIVE MODAL -->
 <div id="liveModal" class="modal">
     <div class="modal-content">
-        <h2>📹 Go Live</h2>
+        <h2>Go Live</h2>
         <div class="form-group"><label>Class</label><select id="liveClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="liveSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="liveTitle" placeholder="e.g., Algebra Revision"></div>
@@ -430,7 +430,7 @@
 <!-- WHITEBOARD MODAL -->
 <div id="whiteboardModal" class="modal">
     <div class="modal-content">
-        <h2>🖊️ Start Whiteboard</h2>
+        <h2>Start Whiteboard</h2>
         <div class="form-group"><label>Class</label><select id="wbClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="wbSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Session Name</label><input type="text" id="wbTitle" placeholder="e.g., Algebra Revision"></div>
@@ -445,7 +445,7 @@
 <!-- LESSON MODAL -->
 <div id="lessonModal" class="modal">
     <div class="modal-content">
-        <h2>📖 Create Lesson</h2>
+        <h2>Create Lesson</h2>
         <div class="form-group"><label>Class</label><select id="lessonClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="lessonSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="lessonTitle" placeholder="Lesson title"></div>
@@ -470,7 +470,7 @@
 <!-- ASSIGNMENT MODAL -->
 <div id="assignmentModal" class="modal">
     <div class="modal-content">
-        <h2>📝 Create Assignment</h2>
+        <h2>Create Assignment</h2>
         <div class="form-group"><label>Class</label><select id="assignmentClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="assignmentSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="assignmentTitle" placeholder="Assignment title"></div>
@@ -487,7 +487,7 @@
 <!-- QUIZ MODAL -->
 <div id="quizModal" class="modal">
     <div class="modal-content">
-        <h2>🧪 Create Quiz</h2>
+        <h2>Create Quiz</h2>
         <div class="form-group"><label>Class</label><select id="quizClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="quizSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="quizTitle" placeholder="Quiz title"></div>
@@ -504,7 +504,7 @@
 <!-- FORUM MODAL -->
 <div id="forumModal" class="modal">
     <div class="modal-content">
-        <h2>💬 Create Forum</h2>
+        <h2>Create Forum</h2>
         <div class="form-group"><label>Class</label><select id="forumClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="forumTitle" placeholder="Forum title"></div>
         <div class="form-group"><label>Description</label><textarea id="forumDesc" rows="3" placeholder="Describe the forum..."></textarea></div>
@@ -518,7 +518,7 @@
 <!-- GRADE MODAL -->
 <div id="gradeModal" class="modal">
     <div class="modal-content">
-        <h2>📈 Add Grade</h2>
+        <h2>Add Grade</h2>
         <div class="form-group"><label>Student</label><select id="gStudent"><option>Select Student</option></select></div>
         <div class="form-group"><label>Subject</label><select id="gSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Score (%)</label><input type="number" id="gScore" placeholder="85" min="0" max="100"></div>
@@ -1115,7 +1115,7 @@
                             <h4>${a.title}</h4>
                             <div class="meta">📅 Due: ${new Date(a.due_date).toLocaleDateString()} • ${a.subjects?.name || 'N/A'}</div>
                             ${a.description ? `<div style="margin-top:5px;color:#444;">${a.description}</div>` : ''}
-                            ${a.attachment_url ? `<a href="${a.attachment_url}" target="_blank" style="display:inline-block;background:#3b4cca;color:white;padding:2px 10px;border-radius:4px;font-size:12px;text-decoration:none;margin-top:5px;">📎 View Attachment</a>` : ''}
+                            ${a.attachment_url ? `<a href="${a.attachment_url}" target="_blank" style="display:inline-block;background:#6d2580;color:white;padding:2px 10px;border-radius:4px;font-size:12px;text-decoration:none;margin-top:5px;">📎 View Attachment</a>` : ''}
                             <div style="margin-top:8px;"><button class="btn btn-danger btn-sm" onclick="deleteAssignment('${a.id}')">Delete</button></div>
                         </div>
                     `;

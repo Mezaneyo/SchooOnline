@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #eef1fa; }
+        body { font-family: 'Figtree', sans-serif; background: #f1e8f4; }
 
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #1c2554;
+            background: #35103f;
             color: white;
             position: fixed;
             top: 0;
@@ -22,8 +22,8 @@
             z-index: 1000;
             transition: transform 0.3s ease;
         }
-        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #2b377a; }
-        .sidebar .logo span { color: #f2b134; }
+        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #571c66; }
+        .sidebar .logo span { color: #ff6b3d; }
         .sidebar nav ul { list-style: none; padding-top: 15px; }
         .sidebar nav ul li {
             padding: 10px 14px;
@@ -33,7 +33,7 @@
             transition: all 0.3s;
             font-size: 14px;
         }
-        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #2b377a; }
+        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #571c66; }
         .sidebar nav ul li .icon { margin-right: 10px; }
         .sidebar nav ul li a { color: white; text-decoration: none; display: block; }
 
@@ -49,12 +49,12 @@
         }
         .header h1 { font-size: 22px; }
         .header-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .btn { background: #3b4cca; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn { background: #6d2580; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
         .btn:hover { opacity: 0.85; }
         .btn-danger { background: #c73e5a; }
         .btn-warning { background: #ffc107; color: #333; }
         .btn-sm { padding: 4px 12px; font-size: 12px; }
-        .btn-primary { background: #3b4cca; }
+        .btn-primary { background: #6d2580; }
         .btn-success { background: #1f8a70; }
 
         .stats-grid {
@@ -69,7 +69,7 @@
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        .stat-card h3 { font-size: 28px; color: #1c2554; }
+        .stat-card h3 { font-size: 28px; color: #35103f; }
         .stat-card p { color: #5d6480; font-size: 13px; }
         .stat-card .icon { font-size: 24px; }
 
@@ -85,14 +85,14 @@
 
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         table th, table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
-        table th { background: #f4f6fb; font-weight: 600; }
+        table th { background: #f6f1f8; font-weight: 600; }
 
         .badge-present { background: #d4edda; color: #155724; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
         .badge-absent { background: #f8d7da; color: #721c24; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
         .badge-late { background: #fff3cd; color: #856404; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
 
         .grade-a { color: #1f8a70; font-weight: 700; }
-        .grade-b { color: #3b4cca; font-weight: 700; }
+        .grade-b { color: #6d2580; font-weight: 700; }
         .grade-c { color: #ffc107; font-weight: 700; }
         .grade-d { color: #fd7e14; font-weight: 700; }
         .grade-f { color: #c73e5a; font-weight: 700; }
@@ -102,7 +102,7 @@
             align-items: center;
             gap: 30px;
             padding: 20px;
-            background: #f4f6fb;
+            background: #f6f1f8;
             border-radius: 12px;
             flex-wrap: wrap;
         }
@@ -110,7 +110,7 @@
             width: 120px;
             height: 120px;
             border-radius: 50%;
-            background: #3b4cca;
+            background: #6d2580;
             color: white;
             font-size: 48px;
             display: flex;
@@ -118,7 +118,7 @@
             justify-content: center;
             overflow: hidden;
             position: relative;
-            border: 4px solid #3b4cca;
+            border: 4px solid #6d2580;
         }
         .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .profile-avatar .upload-btn {
@@ -143,7 +143,7 @@
 
         .menu-toggle {
             display: none;
-            background: #1c2554;
+            background: #35103f;
             color: white;
             border: none;
             padding: 8px 15px;
@@ -204,7 +204,7 @@
         }
         .lesson-card .file-link {
             display: inline-block;
-            background: #3b4cca;
+            background: #6d2580;
             color: white;
             padding: 2px 10px;
             border-radius: 4px;
@@ -214,9 +214,9 @@
         }
 
         .announcement {
-            border-left: 4px solid #3b4cca;
+            border-left: 4px solid #6d2580;
             padding: 12px 15px;
-            background: #f4f6fb;
+            background: #f6f1f8;
             border-radius: 6px;
             margin-bottom: 10px;
         }
@@ -237,12 +237,12 @@
             padding: 10px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-family: 'Figtree', sans-serif;
             font-size: 14px;
             resize: vertical;
             min-height: 60px;
         }
-        .question-input:focus { outline: none; border-color: #3b4cca; }
+        .question-input:focus { outline: none; border-color: #6d2580; }
 
         .question-item {
             border: 1px solid #eee;
@@ -252,12 +252,12 @@
         }
         .question-item .q { font-weight: 500; }
         .question-item .a { 
-            color: #3b4cca; 
+            color: #6d2580; 
             margin-top: 5px; 
             padding: 8px; 
-            background: #f4f6fb; 
+            background: #f6f1f8; 
             border-radius: 4px; 
-            border-left: 3px solid #3b4cca;
+            border-left: 3px solid #6d2580;
         }
 
         .recording-video {
@@ -289,8 +289,8 @@
             .whiteboard-notice { flex-direction: column; text-align: center; }
         }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=2">
 </head>
 <body>
 
@@ -321,7 +321,7 @@
     <div class="header">
         <div style="display:flex; align-items:center; gap:10px;">
             <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰</button>
-            <h1 id="pageTitle">📊 Dashboard</h1>
+            <h1 id="pageTitle">Dashboard</h1>
         </div>
         <div class="header-right">
             <span id="studentName" style="font-weight:500;"></span>
@@ -344,7 +344,7 @@
             <div class="stat-card"><div class="icon">📢</div><h3 id="newAnnouncements">0</h3><p>New Announcements</p></div>
         </div>
         <div class="section">
-            <h2>📋 Recent Activity</h2>
+            <h2>Recent Activity</h2>
             <div id="recentActivity"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -352,7 +352,7 @@
     <!-- ANNOUNCEMENTS -->
     <div id="tab-announcements" class="tab-content">
         <div class="section">
-            <h2>📢 All Announcements</h2>
+            <h2>All Announcements</h2>
             <div id="announcementsList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -360,7 +360,7 @@
     <!-- MESSAGES -->
     <div id="tab-messages" class="tab-content">
         <div class="section">
-            <h2>💬 Messages</h2>
+            <h2>Messages</h2>
             <div style="margin-bottom:15px;">
                 <textarea id="messageInput" class="question-input" placeholder="Type your message to teacher..." rows="2"></textarea>
                 <button class="btn btn-primary btn-sm" onclick="sendMessage()" style="margin-top:5px;">📤 Send</button>
@@ -372,7 +372,7 @@
     <!-- PROFILE -->
     <div id="tab-profile" class="tab-content">
         <div class="section">
-            <h2>👤 My Profile</h2>
+            <h2>My Profile</h2>
             <div id="profileContent"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -380,7 +380,7 @@
     <!-- SUBJECTS -->
     <div id="tab-subjects" class="tab-content">
         <div class="section">
-            <h2>📖 My Subjects</h2>
+            <h2>My Subjects</h2>
             <div id="subjectList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -388,7 +388,7 @@
     <!-- LESSONS -->
     <div id="tab-lessons" class="tab-content">
         <div class="section">
-            <h2>📺 My Lessons</h2>
+            <h2>My Lessons</h2>
             <div id="lessonsList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -396,7 +396,7 @@
     <!-- ASSIGNMENTS -->
     <div id="tab-assignments" class="tab-content">
         <div class="section">
-            <h2>📝 My Assignments</h2>
+            <h2>My Assignments</h2>
             <div id="assignmentsList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -404,7 +404,7 @@
     <!-- QUIZZES -->
     <div id="tab-quizzes" class="tab-content">
         <div class="section">
-            <h2>🧪 My Quizzes</h2>
+            <h2>My Quizzes</h2>
             <div id="quizzesList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -412,7 +412,7 @@
     <!-- SAVED RECORDINGS -->
     <div id="tab-saved" class="tab-content">
         <div class="section">
-            <h2>💾 Saved Recordings</h2>
+            <h2>Saved Recordings</h2>
             <div id="savedList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -420,7 +420,7 @@
     <!-- ATTENDANCE -->
     <div id="tab-attendance" class="tab-content">
         <div class="section">
-            <h2>📅 My Attendance</h2>
+            <h2>My Attendance</h2>
             <div id="attendanceTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -428,7 +428,7 @@
     <!-- GRADES -->
     <div id="tab-grades" class="tab-content">
         <div class="section">
-            <h2>📈 My Grades</h2>
+            <h2>My Grades</h2>
             <div id="gradesTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -436,7 +436,7 @@
     <!-- FORUMS -->
     <div id="tab-forums" class="tab-content">
         <div class="section">
-            <h2>💬 Class Forums</h2>
+            <h2>Class Forums</h2>
             <div id="forumsList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -579,7 +579,7 @@
             var data = await apiFetch('/api/announcements');
             var container = document.getElementById('announcementPreview');
             if (data.success && data.announcements && data.announcements.length > 0) {
-                var html = '<div class="section" style="padding:12px 15px;"><h2 style="font-size:15px;">📢 Latest Announcements</h2>';
+                var html = '<div class="section" style="padding:12px 15px;"><h2 style="font-size:15px;">Latest Announcements</h2>';
                 for (var i = 0; i < Math.min(2, data.announcements.length); i++) {
                     var a = data.announcements[i];
                     html += `
@@ -642,7 +642,7 @@
                             <div class="title">${a.is_pinned ? '📌 ' : ''}${a.title}</div>
                             <div style="color:#444;font-size:14px;margin-top:5px;">${a.content}</div>
                             <div class="meta">${a.author_name || 'Admin'} • ${new Date(a.created_at).toLocaleString()}</div>
-                            ${a.author_role === 'teacher' ? '<div style="color:#3b4cca;font-size:12px;">👨‍🏫 From your teacher</div>' : ''}
+                            ${a.author_role === 'teacher' ? '<div style="color:#6d2580;font-size:12px;">👨‍🏫 From your teacher</div>' : ''}
                         </div>
                     `;
                 }
@@ -708,7 +708,7 @@
                             <div class="sender">${isFromMe ? '👤 You' : '👨‍🏫 ' + (m.sender_name || 'Teacher')}</div>
                             <div style="color:#444;font-size:14px;margin:4px 0;">${m.message}</div>
                             <div class="time">${new Date(m.created_at).toLocaleString()}</div>
-                            ${!m.is_read && !isFromMe ? '<span style="color:#3b4cca;font-size:11px;">🔵 New</span>' : ''}
+                            ${!m.is_read && !isFromMe ? '<span style="color:#6d2580;font-size:11px;">🔵 New</span>' : ''}
                         </div>
                     `;
                 }

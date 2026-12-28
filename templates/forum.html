@@ -7,10 +7,10 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #eef1fa; }
+        body { font-family: 'Figtree', sans-serif; background: #f1e8f4; }
 
         .navbar {
-            background: #1c2554;
+            background: #35103f;
             padding: 12px 0;
             position: sticky;
             top: 0;
@@ -25,11 +25,11 @@
             align-items: center;
         }
         .logo { display: flex; align-items: center; gap: 12px; color: white; font-size: 20px; font-weight: 700; }
-        .logo span { color: #f2b134; }
+        .logo span { color: #ff6b3d; }
         .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
-        .nav-links a { color: #c9cfee; text-decoration: none; font-weight: 500; font-size: 14px; }
-        .nav-links a:hover { color: #f2b134; }
-        .btn-back { background: #3b4cca; color: white; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .nav-links a { color: #e4d8ea; text-decoration: none; font-weight: 500; font-size: 14px; }
+        .nav-links a:hover { color: #ff6b3d; }
+        .btn-back { background: #6d2580; color: white; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
 
         .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
 
@@ -40,7 +40,7 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.06);
             margin-bottom: 25px;
         }
-        .forum-header h1 { font-size: 24px; color: #1c2554; }
+        .forum-header h1 { font-size: 24px; color: #35103f; }
         .forum-header .meta { color: #5d6480; font-size: 14px; margin-top: 4px; }
         .forum-header .actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
 
@@ -51,16 +51,16 @@
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-family: 'Figtree', sans-serif;
             transition: all 0.3s;
         }
         .btn:hover { opacity: 0.85; transform: translateY(-1px); }
-        .btn-primary { background: #3b4cca; color: white; }
+        .btn-primary { background: #6d2580; color: white; }
         .btn-success { background: #1f8a70; color: white; }
         .btn-danger { background: #c73e5a; color: white; }
         .btn-warning { background: #ffc107; color: #333; }
         .btn-sm { padding: 4px 12px; font-size: 12px; }
-        .btn-outline { background: transparent; border: 2px solid #3b4cca; color: #3b4cca; }
+        .btn-outline { background: transparent; border: 2px solid #6d2580; color: #6d2580; }
 
         .post-card {
             background: white;
@@ -82,7 +82,7 @@
         }
         .post-card .post-author {
             font-weight: 600;
-            color: #1c2554;
+            color: #35103f;
             font-size: 15px;
         }
         .post-card .post-author .role {
@@ -93,7 +93,7 @@
             margin-left: 6px;
         }
         .post-card .post-author .role.teacher { background: #c73e5a; color: white; }
-        .post-card .post-author .role.student { background: #3b4cca; color: white; }
+        .post-card .post-author .role.student { background: #6d2580; color: white; }
         .post-card .post-author .role.admin { background: #6c757d; color: white; }
         .post-card .post-time { color: #767d99; font-size: 12px; }
         .post-card .post-content { color: #333; font-size: 15px; line-height: 1.6; margin: 8px 0 12px 0; white-space: pre-wrap; word-wrap: break-word; }
@@ -112,7 +112,7 @@
         .post-card .replies-section .reply .reply-author {
             font-weight: 500;
             font-size: 13px;
-            color: #1c2554;
+            color: #35103f;
         }
         .post-card .replies-section .reply .reply-author .role {
             font-weight: 400;
@@ -152,7 +152,7 @@
             width: 100%;
             margin: 20px;
         }
-        .modal-content h2 { margin-bottom: 15px; color: #1c2554; }
+        .modal-content h2 { margin-bottom: 15px; color: #35103f; }
         .modal-content .form-group { margin-bottom: 14px; }
         .modal-content label { display: block; font-weight: 500; margin-bottom: 4px; font-size: 13px; }
         .modal-content input, .modal-content textarea {
@@ -160,10 +160,10 @@
             padding: 10px 14px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-family: 'Figtree', sans-serif;
             font-size: 14px;
         }
-        .modal-content input:focus, .modal-content textarea:focus { outline: none; border-color: #3b4cca; }
+        .modal-content input:focus, .modal-content textarea:focus { outline: none; border-color: #6d2580; }
         .modal-content textarea { min-height: 100px; resize: vertical; }
         .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
         .modal-actions button { padding: 10px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; }
@@ -182,7 +182,7 @@
         }
         .toast.success { background: #1f8a70; }
         .toast.error { background: #c73e5a; }
-        .toast.info { background: #3b4cca; }
+        .toast.info { background: #6d2580; }
         @keyframes slideIn {
             from { transform: translateX(100%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
@@ -198,8 +198,8 @@
             .modal-content { margin: 12px; padding: 20px; }
         }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=2">
 </head>
 <body>
 
@@ -208,7 +208,7 @@
             <div class="logo">🏫 <span>MEZANEYO</span> Forum</div>
             <ul class="nav-links">
                 <li><a href="#" onclick="goBack()">← Back</a></li>
-                <li><span id="userRole" style="color:#f2b134;font-size:13px;"></span></li>
+                <li><span id="userRole" style="color:#ff6b3d;font-size:13px;"></span></li>
                 <li><button class="btn-back" onclick="logout()">Logout</button></li>
             </ul>
         </div>
@@ -216,7 +216,7 @@
 
     <div class="container">
         <div class="forum-header">
-            <h1 id="forumTitle">💬 Class Forum</h1>
+            <h1 id="forumTitle">Class Forum</h1>
             <div class="meta" id="forumMeta">Loading forum details...</div>
             <div class="actions">
                 <button class="btn btn-primary" onclick="openNewPostModal()">+ New Post</button>
@@ -232,7 +232,7 @@
     <!-- New Post Modal -->
     <div class="modal" id="newPostModal">
         <div class="modal-content">
-            <h2>📝 Create New Post</h2>
+            <h2>Create New Post</h2>
             <div class="form-group">
                 <label>Title (optional)</label>
                 <input type="text" id="postTitle" placeholder="Enter post title (optional)">
@@ -251,7 +251,7 @@
     <!-- Reply Modal -->
     <div class="modal" id="replyModal">
         <div class="modal-content">
-            <h2>💬 Reply to Post</h2>
+            <h2>Reply to Post</h2>
             <div class="form-group">
                 <label>Your Reply *</label>
                 <textarea id="replyContent" placeholder="Write your reply..."></textarea>

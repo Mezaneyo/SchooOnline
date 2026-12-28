@@ -7,12 +7,12 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #1c2554; height: 100vh; overflow: hidden; }
+        body { font-family: 'Figtree', sans-serif; background: #35103f; height: 100vh; overflow: hidden; }
 
         .container { display: flex; flex-direction: column; height: 100vh; }
 
         .header {
-            background: #1c2554;
+            background: #35103f;
             color: white;
             padding: 8px 16px;
             display: flex;
@@ -20,13 +20,13 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 6px;
-            border-bottom: 1px solid #2b377a;
+            border-bottom: 1px solid #571c66;
             flex-shrink: 0;
         }
         .header h1 { font-size: 16px; }
-        .header h1 span { color: #f2b134; }
+        .header h1 span { color: #ff6b3d; }
         .header .room-code {
-            background: #2b377a;
+            background: #571c66;
             padding: 3px 12px;
             border-radius: 20px;
             font-size: 12px;
@@ -45,7 +45,7 @@
         .header .actions button:hover { opacity: 0.85; }
         .btn-danger { background: #c73e5a; color: white; }
         .btn-success { background: #1f8a70; color: white; }
-        .btn-primary { background: #3b4cca; color: white; }
+        .btn-primary { background: #6d2580; color: white; }
         .recording-badge {
             background: #c73e5a;
             color: white;
@@ -75,14 +75,14 @@
         #whiteboardCanvas.view-only { cursor: default; }
 
         .toolbar {
-            background: #2b377a;
+            background: #571c66;
             padding: 6px 12px;
             display: flex;
             justify-content: center;
             align-items: center;
             gap: 6px;
             flex-wrap: wrap;
-            border-top: 1px solid #1c2554;
+            border-top: 1px solid #35103f;
             flex-shrink: 0;
         }
         .toolbar button {
@@ -97,7 +97,7 @@
             color: white;
         }
         .toolbar button:hover { transform: scale(1.05); }
-        .toolbar button.active { background: #f2b134; color: white; }
+        .toolbar button.active { background: #ff6b3d; color: white; }
         .toolbar button:disabled {
             opacity: 0.4;
             cursor: not-allowed;
@@ -129,10 +129,10 @@
             font-weight: 600;
         }
         .role-indicator.teacher { background: #c73e5a; color: white; }
-        .role-indicator.student { background: #3b4cca; color: white; }
+        .role-indicator.student { background: #6d2580; color: white; }
 
         .participants {
-            background: #1c2554;
+            background: #35103f;
             color: white;
             padding: 5px 16px;
             display: flex;
@@ -140,20 +140,20 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 6px;
-            border-top: 1px solid #2b377a;
+            border-top: 1px solid #571c66;
             flex-shrink: 0;
         }
         .participants .count { font-size: 12px; }
-        .participants .count span { color: #f2b134; font-weight: 700; }
+        .participants .count span { color: #ff6b3d; font-weight: 700; }
         .participants .list { display: flex; gap: 4px; flex-wrap: wrap; }
         .participants .list .badge {
-            background: #2b377a;
+            background: #571c66;
             padding: 2px 8px;
             border-radius: 20px;
             font-size: 10px;
         }
         .participants .list .badge.teacher { background: #c73e5a; }
-        .participants .list .badge.student { background: #3b4cca; }
+        .participants .list .badge.student { background: #6d2580; }
 
         .controls-hint {
             background: rgba(0,0,0,0.8);
@@ -161,11 +161,11 @@
             padding: 4px 16px;
             text-align: center;
             font-size: 11px;
-            border-top: 1px solid #2b377a;
+            border-top: 1px solid #571c66;
             flex-shrink: 0;
         }
         .controls-hint kbd {
-            background: #2b377a;
+            background: #571c66;
             padding: 1px 6px;
             border-radius: 4px;
             font-size: 10px;
@@ -185,12 +185,12 @@
             flex-direction: column;
             z-index: 100;
             backdrop-filter: blur(5px);
-            border: 1px solid #2b377a;
+            border: 1px solid #571c66;
         }
         .chat-panel.active { display: flex; }
         .chat-panel .chat-header {
             padding: 6px 10px;
-            border-bottom: 1px solid #2b377a;
+            border-bottom: 1px solid #571c66;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -217,11 +217,11 @@
             border-radius: 4px;
             background: rgba(255,255,255,0.05);
         }
-        .chat-panel .chat-messages .msg .sender { font-weight: 600; color: #f2b134; }
+        .chat-panel .chat-messages .msg .sender { font-weight: 600; color: #ff6b3d; }
         .chat-panel .chat-input-area {
             display: flex;
             padding: 4px 8px;
-            border-top: 1px solid #2b377a;
+            border-top: 1px solid #571c66;
             gap: 4px;
         }
         .chat-panel .chat-input-area input {
@@ -229,10 +229,10 @@
             padding: 4px 8px;
             border: none;
             border-radius: 4px;
-            background: #2b377a;
+            background: #571c66;
             color: white;
             font-size: 11px;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-family: 'Figtree', sans-serif;
         }
         .chat-panel .chat-input-area input::placeholder { color: #888; }
         .chat-panel .chat-input-area input:focus { outline: none; }
@@ -240,7 +240,7 @@
             padding: 4px 10px;
             border: none;
             border-radius: 4px;
-            background: #f2b134;
+            background: #ff6b3d;
             color: white;
             cursor: pointer;
             font-size: 10px;
@@ -250,7 +250,7 @@
             position: absolute;
             bottom: 10px;
             right: 10px;
-            background: #3b4cca;
+            background: #6d2580;
             color: white;
             border: none;
             border-radius: 50%;
@@ -262,7 +262,7 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
             display: none;
         }
-        .chat-toggle:hover { background: #2e3ba6; }
+        .chat-toggle:hover { background: #571c66; }
 
         @media (max-width: 768px) {
             .header { padding: 6px 10px; }
@@ -275,13 +275,13 @@
             .chat-toggle { width: 35px; height: 35px; font-size: 16px; }
         }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=2">
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🖊️ MEZANEYO <span>Whiteboard</span></h1>
+            <h1>MEZANEYO <span>Whiteboard</span></h1>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <span class="room-code">🆔 <span id="roomId">Loading...</span></span>
                 <span class="recording-badge" id="recordingBadge">🔴 RECORDING</span>
@@ -339,7 +339,7 @@
 
         <div class="controls-hint">
             <kbd>Ctrl+Z</kbd> Undo <kbd>Ctrl+Y</kbd> Redo <kbd>Esc</kbd> Leave
-            <span id="roleHint" style="color:#f2b134;margin-left:15px;">👤 You are a student - watch and ask questions</span>
+            <span id="roleHint" style="color:#ff6b3d;margin-left:15px;">👤 You are a student - watch and ask questions</span>
         </div>
     </div>
 

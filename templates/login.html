@@ -15,29 +15,29 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
         .login-container .logo { text-align: center; margin-bottom: 30px; }
-        .login-container .logo h2 { color: #1c2554; font-size: 28px; }
+        .login-container .logo h2 { color: #35103f; font-size: 28px; }
         .login-container .logo p { color: #5d6480; font-size: 14px; }
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; font-size: 14px; }
         .form-group input {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #dce1f0;
+            border: 2px solid #e4d8ea;
             border-radius: 8px;
             font-size: 15px;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-family: 'Figtree', sans-serif;
             transition: border-color 0.3s;
             background: white;
         }
         .form-group input:focus {
             outline: none;
-            border-color: #3b4cca;
+            border-color: #6d2580;
             box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
         }
         .btn-login {
             width: 100%;
             padding: 14px;
-            background: #3b4cca;
+            background: #6d2580;
             color: white;
             border: none;
             border-radius: 8px;
@@ -46,10 +46,10 @@
             cursor: pointer;
             transition: background 0.3s;
         }
-        .btn-login:hover { background: #2e3ba6; }
+        .btn-login:hover { background: #571c66; }
         .btn-login:disabled { background: #767d99; cursor: not-allowed; }
         .signup-link { text-align: center; margin-top: 20px; color: #5d6480; font-size: 14px; }
-        .signup-link a { color: #3b4cca; font-weight: 600; text-decoration: none; }
+        .signup-link a { color: #6d2580; font-weight: 600; text-decoration: none; }
         .signup-link a:hover { text-decoration: underline; }
         .success-msg {
             background: #d4edda;
@@ -83,7 +83,7 @@
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (max-width: 600px) { .login-container { margin: 20px; padding: 25px; } }
         .navbar {
-            background: #1c2554;
+            background: #35103f;
             padding: 15px 0;
             position: sticky;
             top: 0;
@@ -98,19 +98,19 @@
             align-items: center;
         }
         .logo { display: flex; align-items: center; gap: 12px; color: white; font-size: 24px; font-weight: 700; }
-        .logo span { color: #f2b134; }
+        .logo span { color: #ff6b3d; }
         .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
-        .nav-links a { color: #c9cfee; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 15px; }
-        .nav-links a:hover { color: #f2b134; }
+        .nav-links a { color: #e4d8ea; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 15px; }
+        .nav-links a:hover { color: #ff6b3d; }
         .mobile-menu { display: none; color: white; font-size: 28px; cursor: pointer; }
         @media (max-width: 768px) {
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #1c2554; padding: 20px; gap: 15px; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #35103f; padding: 20px; gap: 15px; }
             .nav-links.active { display: flex; }
             .mobile-menu { display: block; }
         }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -126,7 +126,7 @@
 
     <div class="login-container">
         <div class="logo">
-            <h2>🔐 Welcome Back</h2>
+            <h2>Welcome Back</h2>
             <p>Sign in to your MEZANEYO account</p>
         </div>
 

@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #eef1fa; }
+        body { font-family: 'Figtree', sans-serif; background: #f1e8f4; }
 
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #1c2554;
+            background: #35103f;
             color: white;
             position: fixed;
             top: 0;
@@ -22,8 +22,8 @@
             z-index: 1000;
             transition: transform 0.3s ease;
         }
-        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #2b377a; }
-        .sidebar .logo span { color: #f2b134; }
+        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #571c66; }
+        .sidebar .logo span { color: #ff6b3d; }
         .sidebar nav ul { list-style: none; padding-top: 15px; }
         .sidebar nav ul li {
             padding: 10px 14px;
@@ -33,7 +33,7 @@
             transition: all 0.3s;
             font-size: 14px;
         }
-        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #2b377a; }
+        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #571c66; }
         .sidebar nav ul li .icon { margin-right: 10px; }
         .sidebar nav ul li a { color: white; text-decoration: none; display: block; }
 
@@ -49,12 +49,12 @@
         }
         .header h1 { font-size: 22px; }
         .header-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .btn { background: #3b4cca; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn { background: #6d2580; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
         .btn:hover { opacity: 0.85; }
         .btn-danger { background: #c73e5a; }
         .btn-warning { background: #ffc107; color: #333; }
         .btn-sm { padding: 4px 12px; font-size: 12px; }
-        .btn-primary { background: #3b4cca; }
+        .btn-primary { background: #6d2580; }
 
         .stats-grid {
             display: grid;
@@ -68,7 +68,7 @@
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        .stat-card h3 { font-size: 28px; color: #1c2554; }
+        .stat-card h3 { font-size: 28px; color: #35103f; }
         .stat-card p { color: #5d6480; font-size: 13px; }
         .stat-card .icon { font-size: 24px; }
 
@@ -84,11 +84,11 @@
 
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         table th, table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
-        table th { background: #f4f6fb; font-weight: 600; }
+        table th { background: #f6f1f8; font-weight: 600; }
 
         .menu-toggle {
             display: none;
-            background: #1c2554;
+            background: #35103f;
             color: white;
             border: none;
             padding: 8px 15px;
@@ -139,13 +139,13 @@
             padding: 8px 12px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-family: 'Figtree', sans-serif;
             font-size: 14px;
         }
         .modal-content textarea { min-height: 80px; }
         .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
         .modal-actions button { padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .btn-save { background: #3b4cca; color: white; }
+        .btn-save { background: #6d2580; color: white; }
         .btn-cancel { background: #6c757d; color: white; }
 
         .success-msg, .error-msg { padding: 10px; border-radius: 6px; margin: 10px 0; display: none; font-size: 14px; }
@@ -156,9 +156,9 @@
         .tab-content.active { display: block; }
 
         .announcement {
-            border-left: 4px solid #3b4cca;
+            border-left: 4px solid #6d2580;
             padding: 12px 15px;
-            background: #f4f6fb;
+            background: #f6f1f8;
             border-radius: 6px;
             margin-bottom: 10px;
         }
@@ -174,7 +174,7 @@
         }
         .role-badge.admin { background: #c73e5a; color: white; }
         .role-badge.teacher { background: #ffc107; color: #333; }
-        .role-badge.student { background: #3b4cca; color: white; }
+        .role-badge.student { background: #6d2580; color: white; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); width: 280px; }
@@ -190,8 +190,8 @@
             .header-right { width: 100%; justify-content: space-between; }
         }
     </style>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=2">
 </head>
 <body>
 
@@ -217,7 +217,7 @@
     <div class="header">
         <div style="display:flex; align-items:center; gap:10px;">
             <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰</button>
-            <h1 id="pageTitle">📊 Dashboard</h1>
+            <h1 id="pageTitle">Dashboard</h1>
         </div>
         <div class="header-right">
             <span id="adminName" style="font-weight:500;"></span>
@@ -237,11 +237,11 @@
             <div class="stat-card"><div class="icon">📖</div><h3 id="totalSubjects">0</h3><p>Total Subjects</p></div>
         </div>
         <div class="section">
-            <h2>📋 Recent Activity</h2>
+            <h2>Recent Activity</h2>
             <div id="recentActivity"><p style="color:#767d99;">Loading...</p></div>
         </div>
         <div class="section">
-            <h2>📢 Latest Announcements</h2>
+            <h2>Latest Announcements</h2>
             <div id="latestAnnouncements"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
@@ -250,7 +250,7 @@
     <div id="tab-announcements" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📢 All Announcements</h2>
+                <h2>All Announcements</h2>
                 <button class="btn" onclick="openModal('announcementModal')">+ Post Announcement</button>
             </div>
             <div id="announcementsList"><p style="color:#767d99;">Loading...</p></div>
@@ -261,7 +261,7 @@
     <div id="tab-students" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>👨‍🎓 All Students</h2>
+                <h2>‍🎓 All Students</h2>
                 <button class="btn" onclick="openModal('studentModal')">+ Add Student</button>
             </div>
             <div id="studentTable"><p style="color:#767d99;">Loading...</p></div>
@@ -272,7 +272,7 @@
     <div id="tab-teachers" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>👨‍🏫 All Teachers</h2>
+                <h2>‍🏫 All Teachers</h2>
                 <button class="btn" onclick="openModal('teacherModal')">+ Add Teacher</button>
             </div>
             <div id="teacherTable"><p style="color:#767d99;">Loading...</p></div>
@@ -283,7 +283,7 @@
     <div id="tab-classes" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📚 All Classes</h2>
+                <h2>All Classes</h2>
                 <button class="btn" onclick="openModal('classModal')">+ Add Class</button>
             </div>
             <div id="classTable"><p style="color:#767d99;">Loading...</p></div>
@@ -294,7 +294,7 @@
     <div id="tab-subjects" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📖 All Subjects</h2>
+                <h2>All Subjects</h2>
                 <button class="btn" onclick="openModal('subjectModal')">+ Add Subject</button>
             </div>
             <div id="subjectTable"><p style="color:#767d99;">Loading...</p></div>
@@ -305,7 +305,7 @@
     <div id="tab-users" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>👤 System Users</h2>
+                <h2>System Users</h2>
                 <button class="btn btn-primary" onclick="loadUsers()">🔄 Refresh</button>
             </div>
             <div id="userTable"><p style="color:#767d99;">Loading...</p></div>
@@ -320,7 +320,7 @@
 <!-- ANNOUNCEMENT MODAL -->
 <div id="announcementModal" class="modal">
     <div class="modal-content">
-        <h2>📢 Post Announcement</h2>
+        <h2>Post Announcement</h2>
         <div class="form-group"><label>Title *</label><input type="text" id="annTitle" placeholder="Announcement title"></div>
         <div class="form-group"><label>Content *</label><textarea id="annContent" rows="4" placeholder="Write your announcement..."></textarea></div>
         <div class="form-group"><label>Target</label>
@@ -341,7 +341,7 @@
 <!-- STUDENT MODAL -->
 <div id="studentModal" class="modal">
     <div class="modal-content">
-        <h2 id="studentModalTitle">➕ Add Student</h2>
+        <h2 id="studentModalTitle">Add Student</h2>
         <input type="hidden" id="editStudentId">
         <div class="form-group"><label>Full Name *</label><input type="text" id="sFullName" placeholder="e.g., Chimwemwe Banda"></div>
         <div class="form-group"><label>Student ID *</label>
@@ -366,7 +366,7 @@
 <!-- TEACHER MODAL -->
 <div id="teacherModal" class="modal">
     <div class="modal-content">
-        <h2>➕ Add Teacher</h2>
+        <h2>Add Teacher</h2>
         <input type="hidden" id="editTeacherId">
         <div class="form-group"><label>Full Name *</label><input type="text" id="tFullName" placeholder="e.g., Mr. John Doe"></div>
         <div class="form-group"><label>Email *</label><input type="email" id="tEmail" placeholder="teacher@mezaneyo.school"></div>
@@ -387,7 +387,7 @@
 <!-- CLASS MODAL -->
 <div id="classModal" class="modal">
     <div class="modal-content">
-        <h2>➕ Add Class</h2>
+        <h2>Add Class</h2>
         <input type="hidden" id="editClassId">
         <div class="form-group"><label>Class Name *</label><input type="text" id="cClassName" placeholder="e.g., Form 1A"></div>
         <div class="form-group"><label>Form</label>
@@ -407,7 +407,7 @@
 <!-- SUBJECT MODAL -->
 <div id="subjectModal" class="modal">
     <div class="modal-content">
-        <h2>➕ Add Subject</h2>
+        <h2>Add Subject</h2>
         <input type="hidden" id="editSubjectId">
         <div class="form-group"><label>Subject Name *</label><input type="text" id="subName" placeholder="e.g., Physics"></div>
         <div class="form-group"><label>Category</label>
