@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - MEZANEYO School</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         .login-container {
             max-width: 420px;
@@ -16,29 +15,29 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
         .login-container .logo { text-align: center; margin-bottom: 30px; }
-        .login-container .logo h2 { color: #1a2a3a; font-size: 28px; }
-        .login-container .logo p { color: #666; font-size: 14px; }
+        .login-container .logo h2 { color: #1c2554; font-size: 28px; }
+        .login-container .logo p { color: #5d6480; font-size: 14px; }
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; font-size: 14px; }
         .form-group input {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #dce1f0;
             border-radius: 8px;
             font-size: 15px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Atkinson Hyperlegible', sans-serif;
             transition: border-color 0.3s;
             background: white;
         }
         .form-group input:focus {
             outline: none;
-            border-color: #2d6a4f;
+            border-color: #3b4cca;
             box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
         }
         .btn-login {
             width: 100%;
             padding: 14px;
-            background: #2d6a4f;
+            background: #3b4cca;
             color: white;
             border: none;
             border-radius: 8px;
@@ -47,10 +46,10 @@
             cursor: pointer;
             transition: background 0.3s;
         }
-        .btn-login:hover { background: #1b4332; }
-        .btn-login:disabled { background: #999; cursor: not-allowed; }
-        .signup-link { text-align: center; margin-top: 20px; color: #666; font-size: 14px; }
-        .signup-link a { color: #2d6a4f; font-weight: 600; text-decoration: none; }
+        .btn-login:hover { background: #2e3ba6; }
+        .btn-login:disabled { background: #767d99; cursor: not-allowed; }
+        .signup-link { text-align: center; margin-top: 20px; color: #5d6480; font-size: 14px; }
+        .signup-link a { color: #3b4cca; font-weight: 600; text-decoration: none; }
         .signup-link a:hover { text-decoration: underline; }
         .success-msg {
             background: #d4edda;
@@ -84,7 +83,7 @@
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (max-width: 600px) { .login-container { margin: 20px; padding: 25px; } }
         .navbar {
-            background: #1a2a3a;
+            background: #1c2554;
             padding: 15px 0;
             position: sticky;
             top: 0;
@@ -99,17 +98,19 @@
             align-items: center;
         }
         .logo { display: flex; align-items: center; gap: 12px; color: white; font-size: 24px; font-weight: 700; }
-        .logo span { color: #4caf50; }
+        .logo span { color: #f2b134; }
         .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
-        .nav-links a { color: #c8d6e5; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 15px; }
-        .nav-links a:hover { color: #4caf50; }
+        .nav-links a { color: #c9cfee; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 15px; }
+        .nav-links a:hover { color: #f2b134; }
         .mobile-menu { display: none; color: white; font-size: 28px; cursor: pointer; }
         @media (max-width: 768px) {
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #1a2a3a; padding: 20px; gap: 15px; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #1c2554; padding: 20px; gap: 15px; }
             .nav-links.active { display: flex; }
             .mobile-menu { display: block; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 </head>
 <body>
     <nav class="navbar">
@@ -136,13 +137,13 @@
             <div class="form-group">
                 <label>Email Address <span class="required">*</span></label>
                 <input type="email" id="email" placeholder="you@mezaneyo.school" required>
-                <div class="error-text" id="emailError" style="color:#dc3545;font-size:12px;display:none;">Please enter a valid email address</div>
+                <div class="error-text" id="emailError" style="color:#c73e5a;font-size:12px;display:none;">Please enter a valid email address</div>
             </div>
 
             <div class="form-group">
                 <label>Password <span class="required">*</span></label>
                 <input type="password" id="password" placeholder="Enter your password" required>
-                <div class="error-text" id="passwordError" style="color:#dc3545;font-size:12px;display:none;">Please enter your password</div>
+                <div class="error-text" id="passwordError" style="color:#c73e5a;font-size:12px;display:none;">Please enter your password</div>
             </div>
 
             <button type="submit" class="btn-login" id="loginBtn" onclick="handleLogin()">

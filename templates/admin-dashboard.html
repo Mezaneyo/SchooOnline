@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - MEZANEYO School</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Poppins', sans-serif; background: #f0f4f8; }
+        body { font-family: 'Atkinson Hyperlegible', sans-serif; background: #eef1fa; }
 
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #1a2a3a;
+            background: #1c2554;
             color: white;
             position: fixed;
             top: 0;
@@ -23,8 +22,8 @@
             z-index: 1000;
             transition: transform 0.3s ease;
         }
-        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #2d4a5a; }
-        .sidebar .logo span { color: #4caf50; }
+        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #2b377a; }
+        .sidebar .logo span { color: #f2b134; }
         .sidebar nav ul { list-style: none; padding-top: 15px; }
         .sidebar nav ul li {
             padding: 10px 14px;
@@ -34,7 +33,7 @@
             transition: all 0.3s;
             font-size: 14px;
         }
-        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #2d4a5a; }
+        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #2b377a; }
         .sidebar nav ul li .icon { margin-right: 10px; }
         .sidebar nav ul li a { color: white; text-decoration: none; display: block; }
 
@@ -50,12 +49,12 @@
         }
         .header h1 { font-size: 22px; }
         .header-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .btn { background: #2d6a4f; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn { background: #3b4cca; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
         .btn:hover { opacity: 0.85; }
-        .btn-danger { background: #dc3545; }
+        .btn-danger { background: #c73e5a; }
         .btn-warning { background: #ffc107; color: #333; }
         .btn-sm { padding: 4px 12px; font-size: 12px; }
-        .btn-primary { background: #007bff; }
+        .btn-primary { background: #3b4cca; }
 
         .stats-grid {
             display: grid;
@@ -69,8 +68,8 @@
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        .stat-card h3 { font-size: 28px; color: #1a2a3a; }
-        .stat-card p { color: #666; font-size: 13px; }
+        .stat-card h3 { font-size: 28px; color: #1c2554; }
+        .stat-card p { color: #5d6480; font-size: 13px; }
         .stat-card .icon { font-size: 24px; }
 
         .section {
@@ -85,11 +84,11 @@
 
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         table th, table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
-        table th { background: #f8f9fa; font-weight: 600; }
+        table th { background: #f4f6fb; font-weight: 600; }
 
         .menu-toggle {
             display: none;
-            background: #1a2a3a;
+            background: #1c2554;
             color: white;
             border: none;
             padding: 8px 15px;
@@ -140,13 +139,13 @@
             padding: 8px 12px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Atkinson Hyperlegible', sans-serif;
             font-size: 14px;
         }
         .modal-content textarea { min-height: 80px; }
         .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
         .modal-actions button { padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .btn-save { background: #2d6a4f; color: white; }
+        .btn-save { background: #3b4cca; color: white; }
         .btn-cancel { background: #6c757d; color: white; }
 
         .success-msg, .error-msg { padding: 10px; border-radius: 6px; margin: 10px 0; display: none; font-size: 14px; }
@@ -157,14 +156,14 @@
         .tab-content.active { display: block; }
 
         .announcement {
-            border-left: 4px solid #2d6a4f;
+            border-left: 4px solid #3b4cca;
             padding: 12px 15px;
-            background: #f8f9fa;
+            background: #f4f6fb;
             border-radius: 6px;
             margin-bottom: 10px;
         }
         .announcement .title { font-weight: 600; }
-        .announcement .meta { color: #666; font-size: 12px; }
+        .announcement .meta { color: #5d6480; font-size: 12px; }
         .announcement.pinned { border-left-color: #ffc107; background: #fff8e1; }
 
         .role-badge {
@@ -173,9 +172,9 @@
             font-size: 12px;
             font-weight: 600;
         }
-        .role-badge.admin { background: #dc3545; color: white; }
+        .role-badge.admin { background: #c73e5a; color: white; }
         .role-badge.teacher { background: #ffc107; color: #333; }
-        .role-badge.student { background: #17a2b8; color: white; }
+        .role-badge.student { background: #3b4cca; color: white; }
 
         @media (max-width: 768px) {
             .sidebar { transform: translateX(-100%); width: 280px; }
@@ -191,6 +190,8 @@
             .header-right { width: 100%; justify-content: space-between; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 </head>
 <body>
 
@@ -237,11 +238,11 @@
         </div>
         <div class="section">
             <h2>📋 Recent Activity</h2>
-            <div id="recentActivity"><p style="color:#999;">Loading...</p></div>
+            <div id="recentActivity"><p style="color:#767d99;">Loading...</p></div>
         </div>
         <div class="section">
             <h2>📢 Latest Announcements</h2>
-            <div id="latestAnnouncements"><p style="color:#999;">Loading...</p></div>
+            <div id="latestAnnouncements"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -252,7 +253,7 @@
                 <h2>📢 All Announcements</h2>
                 <button class="btn" onclick="openModal('announcementModal')">+ Post Announcement</button>
             </div>
-            <div id="announcementsList"><p style="color:#999;">Loading...</p></div>
+            <div id="announcementsList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -263,7 +264,7 @@
                 <h2>👨‍🎓 All Students</h2>
                 <button class="btn" onclick="openModal('studentModal')">+ Add Student</button>
             </div>
-            <div id="studentTable"><p style="color:#999;">Loading...</p></div>
+            <div id="studentTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -274,7 +275,7 @@
                 <h2>👨‍🏫 All Teachers</h2>
                 <button class="btn" onclick="openModal('teacherModal')">+ Add Teacher</button>
             </div>
-            <div id="teacherTable"><p style="color:#999;">Loading...</p></div>
+            <div id="teacherTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -285,7 +286,7 @@
                 <h2>📚 All Classes</h2>
                 <button class="btn" onclick="openModal('classModal')">+ Add Class</button>
             </div>
-            <div id="classTable"><p style="color:#999;">Loading...</p></div>
+            <div id="classTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -296,7 +297,7 @@
                 <h2>📖 All Subjects</h2>
                 <button class="btn" onclick="openModal('subjectModal')">+ Add Subject</button>
             </div>
-            <div id="subjectTable"><p style="color:#999;">Loading...</p></div>
+            <div id="subjectTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -307,7 +308,7 @@
                 <h2>👤 System Users</h2>
                 <button class="btn btn-primary" onclick="loadUsers()">🔄 Refresh</button>
             </div>
-            <div id="userTable"><p style="color:#999;">Loading...</p></div>
+            <div id="userTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 </div>
@@ -579,7 +580,7 @@
             document.getElementById('totalSubjects').textContent = subjects.success ? subjects.subjects.length : 0;
             
             document.getElementById('recentActivity').innerHTML = 
-                '<p style="color:#999;">Welcome to MEZANEYO Admin Dashboard</p>';
+                '<p style="color:#767d99;">Welcome to MEZANEYO Admin Dashboard</p>';
         } catch (error) {
             console.error('Dashboard error:', error);
         }
@@ -606,7 +607,7 @@
                 }
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color:#999;">No announcements yet.</p>';
+                container.innerHTML = '<p style="color:#767d99;">No announcements yet.</p>';
             }
         } catch (error) {
             console.error('Announcements error:', error);
@@ -674,11 +675,11 @@
                 }
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No announcements yet.</p>';
+                container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No announcements yet.</p>';
             }
         } catch (error) {
             console.error('Announcements error:', error);
-            document.getElementById('announcementsList').innerHTML = '<p style="color:#999;">Error loading announcements.</p>';
+            document.getElementById('announcementsList').innerHTML = '<p style="color:#767d99;">Error loading announcements.</p>';
         }
     }
 
@@ -718,11 +719,11 @@
                 html += '</tbody></table>';
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No students found.</p>';
+                container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No students found.</p>';
             }
         } catch (error) {
             console.error('Students error:', error);
-            document.getElementById('studentTable').innerHTML = '<p style="color:#999;">Error loading students.</p>';
+            document.getElementById('studentTable').innerHTML = '<p style="color:#767d99;">Error loading students.</p>';
         }
     }
 
@@ -825,11 +826,11 @@
                 html += '</tbody></table>';
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No teachers found.</p>';
+                container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No teachers found.</p>';
             }
         } catch (error) {
             console.error('Teachers error:', error);
-            document.getElementById('teacherTable').innerHTML = '<p style="color:#999;">Error loading teachers.</p>';
+            document.getElementById('teacherTable').innerHTML = '<p style="color:#767d99;">Error loading teachers.</p>';
         }
     }
 
@@ -927,11 +928,11 @@
                 html += '</tbody></table>';
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No classes found.</p>';
+                container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No classes found.</p>';
             }
         } catch (error) {
             console.error('Classes error:', error);
-            document.getElementById('classTable').innerHTML = '<p style="color:#999;">Error loading classes.</p>';
+            document.getElementById('classTable').innerHTML = '<p style="color:#767d99;">Error loading classes.</p>';
         }
     }
 
@@ -1025,11 +1026,11 @@
                 html += '</tbody></table>';
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No subjects found.</p>';
+                container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No subjects found.</p>';
             }
         } catch (error) {
             console.error('Subjects error:', error);
-            document.getElementById('subjectTable').innerHTML = '<p style="color:#999;">Error loading subjects.</p>';
+            document.getElementById('subjectTable').innerHTML = '<p style="color:#767d99;">Error loading subjects.</p>';
         }
     }
 
@@ -1118,11 +1119,11 @@
                 html += '</tbody></table>';
                 container.innerHTML = html;
             } else {
-                container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No users found.</p>';
+                container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No users found.</p>';
             }
         } catch (error) {
             console.error('Users error:', error);
-            document.getElementById('userTable').innerHTML = '<p style="color:#999;">Error loading users.</p>';
+            document.getElementById('userTable').innerHTML = '<p style="color:#767d99;">Error loading users.</p>';
         }
     }
 

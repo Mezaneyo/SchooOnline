@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - MEZANEYO School</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         .signup-container {
             max-width: 550px;
@@ -15,33 +14,33 @@
             border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
-        .signup-container h2 { text-align: center; color: #1a2a3a; margin-bottom: 8px; font-size: 28px; }
-        .signup-container .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 14px; }
+        .signup-container h2 { text-align: center; color: #1c2554; margin-bottom: 8px; font-size: 28px; }
+        .signup-container .subtitle { text-align: center; color: #5d6480; margin-bottom: 30px; font-size: 14px; }
         .form-group { margin-bottom: 18px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; font-size: 14px; }
-        .form-group label .required { color: #dc3545; }
+        .form-group label .required { color: #c73e5a; }
         .form-group input, .form-group select {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #dce1f0;
             border-radius: 8px;
             font-size: 15px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Atkinson Hyperlegible', sans-serif;
             transition: border-color 0.3s;
             background: white;
         }
         .form-group input:focus, .form-group select:focus {
             outline: none;
-            border-color: #2d6a4f;
+            border-color: #3b4cca;
             box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
         }
-        .form-group .error-text { color: #dc3545; font-size: 12px; margin-top: 4px; display: none; }
-        .form-group .help-text { color: #999; font-size: 12px; margin-top: 4px; }
+        .form-group .error-text { color: #c73e5a; font-size: 12px; margin-top: 4px; display: none; }
+        .form-group .help-text { color: #767d99; font-size: 12px; margin-top: 4px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         .btn-signup {
             width: 100%;
             padding: 14px;
-            background: #2d6a4f;
+            background: #3b4cca;
             color: white;
             border: none;
             border-radius: 8px;
@@ -51,10 +50,10 @@
             transition: background 0.3s;
             margin-top: 10px;
         }
-        .btn-signup:hover { background: #1b4332; }
-        .btn-signup:disabled { background: #999; cursor: not-allowed; }
-        .login-link { text-align: center; margin-top: 20px; color: #666; font-size: 14px; }
-        .login-link a { color: #2d6a4f; font-weight: 600; text-decoration: none; }
+        .btn-signup:hover { background: #2e3ba6; }
+        .btn-signup:disabled { background: #767d99; cursor: not-allowed; }
+        .login-link { text-align: center; margin-top: 20px; color: #5d6480; font-size: 14px; }
+        .login-link a { color: #3b4cca; font-weight: 600; text-decoration: none; }
         .login-link a:hover { text-decoration: underline; }
         .success-msg {
             background: #d4edda;
@@ -78,7 +77,7 @@
             height: 4px;
             border-radius: 2px;
             margin-top: 8px;
-            background: #e0e0e0;
+            background: #dce1f0;
         }
         .password-strength .bar {
             height: 100%;
@@ -86,19 +85,19 @@
             transition: width 0.3s, background 0.3s;
             width: 0%;
         }
-        .password-strength .bar.weak { width: 33%; background: #dc3545; }
+        .password-strength .bar.weak { width: 33%; background: #c73e5a; }
         .password-strength .bar.medium { width: 66%; background: #ffc107; }
-        .password-strength .bar.strong { width: 100%; background: #28a745; }
+        .password-strength .bar.strong { width: 100%; background: #1f8a70; }
         .field-group {
-            background: #f8f9fa;
+            background: #f4f6fb;
             padding: 15px;
             border-radius: 8px;
             margin-bottom: 15px;
-            border-left: 4px solid #2d6a4f;
+            border-left: 4px solid #3b4cca;
         }
-        .field-group h4 { color: #1a2a3a; margin-bottom: 10px; font-size: 15px; }
+        .field-group h4 { color: #1c2554; margin-bottom: 10px; font-size: 15px; }
         .navbar {
-            background: #1a2a3a;
+            background: #1c2554;
             padding: 15px 0;
             position: sticky;
             top: 0;
@@ -113,19 +112,21 @@
             align-items: center;
         }
         .logo { display: flex; align-items: center; gap: 12px; color: white; font-size: 24px; font-weight: 700; }
-        .logo span { color: #4caf50; }
+        .logo span { color: #f2b134; }
         .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
-        .nav-links a { color: #c8d6e5; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 15px; }
-        .nav-links a:hover { color: #4caf50; }
+        .nav-links a { color: #c9cfee; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 15px; }
+        .nav-links a:hover { color: #f2b134; }
         .mobile-menu { display: none; color: white; font-size: 28px; cursor: pointer; }
         @media (max-width: 768px) {
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #1a2a3a; padding: 20px; gap: 15px; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #1c2554; padding: 20px; gap: 15px; }
             .nav-links.active { display: flex; }
             .mobile-menu { display: block; }
             .signup-container { margin: 20px; padding: 25px; }
             .form-row { grid-template-columns: 1fr; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
 </head>
 <body>
     <nav class="navbar">
@@ -205,7 +206,7 @@
                 <div class="field-group">
                     <h4>📖 Subject Selection</h4>
                     <div id="subjectFields">
-                        <p style="color:#999; font-size:13px;">Select your form first to see available subjects.</p>
+                        <p style="color:#767d99; font-size:13px;">Select your form first to see available subjects.</p>
                     </div>
                 </div>
 
@@ -245,7 +246,7 @@
             <div id="adminFields" style="display:none;">
                 <div class="field-group">
                     <h4>🛡️ Admin Details</h4>
-                    <p style="color:#666; font-size:13px;">Admin accounts have full access to the school management system.</p>
+                    <p style="color:#5d6480; font-size:13px;">Admin accounts have full access to the school management system.</p>
                 </div>
             </div>
 
@@ -309,7 +310,7 @@
                             var root = data.subjects.filter(function(s) { return s.is_root; });
 
                             if (compulsory.length > 0) {
-                                html += '<div style="margin-bottom:12px;padding:10px;background:#e8f5e9;border-radius:6px;">';
+                                html += '<div style="margin-bottom:12px;padding:10px;background:#e9ecf9;border-radius:6px;">';
                                 html += '<label style="font-weight:600;font-size:13px;color:#2e7d32;">📚 Compulsory Subjects:</label>';
                                 html += '<div style="color:#555;font-size:13px;margin-top:4px;">';
                                 html += compulsory.map(function(s) { return '📖 ' + (s.subjects?.name || 'Unknown'); }).join(' • ');
