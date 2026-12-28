@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forum - MEZANEYO School</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Poppins', sans-serif; background: #f0f4f8; }
+        body { font-family: 'Figtree', sans-serif; background: #f1e8f4; }
 
         .navbar {
-            background: #1a2a3a;
+            background: #35103f;
             padding: 12px 0;
             position: sticky;
             top: 0;
@@ -26,11 +25,11 @@
             align-items: center;
         }
         .logo { display: flex; align-items: center; gap: 12px; color: white; font-size: 20px; font-weight: 700; }
-        .logo span { color: #4caf50; }
+        .logo span { color: #ff6b3d; }
         .nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
-        .nav-links a { color: #c8d6e5; text-decoration: none; font-weight: 500; font-size: 14px; }
-        .nav-links a:hover { color: #4caf50; }
-        .btn-back { background: #2d6a4f; color: white; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .nav-links a { color: #e4d8ea; text-decoration: none; font-weight: 500; font-size: 14px; }
+        .nav-links a:hover { color: #ff6b3d; }
+        .btn-back { background: #6d2580; color: white; border: none; padding: 6px 16px; border-radius: 6px; cursor: pointer; font-size: 13px; }
 
         .container {
             max-width: 900px;
@@ -45,8 +44,8 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.06);
             margin-bottom: 25px;
         }
-        .forum-header h1 { font-size: 24px; color: #1a2a3a; }
-        .forum-header .meta { color: #666; font-size: 14px; margin-top: 4px; }
+        .forum-header h1 { font-size: 24px; color: #35103f; }
+        .forum-header .meta { color: #5d6480; font-size: 14px; margin-top: 4px; }
         .forum-header .actions { margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap; }
 
         .btn {
@@ -56,16 +55,16 @@
             cursor: pointer;
             font-size: 14px;
             font-weight: 500;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Figtree', sans-serif;
             transition: all 0.3s;
         }
         .btn:hover { opacity: 0.85; transform: translateY(-1px); }
-        .btn-primary { background: #007bff; color: white; }
-        .btn-success { background: #28a745; color: white; }
-        .btn-danger { background: #dc3545; color: white; }
+        .btn-primary { background: #6d2580; color: white; }
+        .btn-success { background: #1f8a70; color: white; }
+        .btn-danger { background: #c73e5a; color: white; }
         .btn-warning { background: #ffc107; color: #333; }
         .btn-sm { padding: 4px 12px; font-size: 12px; }
-        .btn-outline { background: transparent; border: 2px solid #2d6a4f; color: #2d6a4f; }
+        .btn-outline { background: transparent; border: 2px solid #6d2580; color: #6d2580; }
 
         .post-card {
             background: white;
@@ -87,7 +86,7 @@
         }
         .post-card .post-author {
             font-weight: 600;
-            color: #1a2a3a;
+            color: #35103f;
             font-size: 15px;
         }
         .post-card .post-author .role {
@@ -97,10 +96,10 @@
             border-radius: 20px;
             margin-left: 6px;
         }
-        .post-card .post-author .role.teacher { background: #dc3545; color: white; }
-        .post-card .post-author .role.student { background: #17a2b8; color: white; }
+        .post-card .post-author .role.teacher { background: #c73e5a; color: white; }
+        .post-card .post-author .role.student { background: #6d2580; color: white; }
         .post-card .post-author .role.admin { background: #6c757d; color: white; }
-        .post-card .post-time { color: #999; font-size: 12px; }
+        .post-card .post-time { color: #767d99; font-size: 12px; }
         .post-card .post-content { color: #333; font-size: 15px; line-height: 1.6; margin: 8px 0 12px 0; white-space: pre-wrap; word-wrap: break-word; }
         .post-card .post-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -117,7 +116,7 @@
         .post-card .replies-section .reply .reply-author {
             font-weight: 500;
             font-size: 13px;
-            color: #1a2a3a;
+            color: #35103f;
         }
         .post-card .replies-section .reply .reply-author .role {
             font-weight: 400;
@@ -126,15 +125,15 @@
             border-radius: 20px;
             margin-left: 4px;
         }
-        .post-card .replies-section .reply .reply-author .role.teacher { background: #dc3545; color: white; }
-        .post-card .replies-section .reply .reply-author .role.student { background: #17a2b8; color: white; }
+        .post-card .replies-section .reply .reply-author .role.teacher { background: #c73e5a; color: white; }
+        .post-card .replies-section .reply .reply-author .role.student { background: #6d2580; color: white; }
         .post-card .replies-section .reply .reply-content { color: #444; font-size: 14px; margin-top: 2px; }
-        .post-card .replies-section .reply .reply-time { color: #999; font-size: 11px; }
+        .post-card .replies-section .reply .reply-time { color: #767d99; font-size: 11px; }
 
         .empty-state {
             text-align: center;
             padding: 50px 20px;
-            color: #999;
+            color: #767d99;
         }
         .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
 
@@ -159,7 +158,7 @@
             width: 100%;
             margin: 20px;
         }
-        .modal-content h2 { margin-bottom: 15px; color: #1a2a3a; }
+        .modal-content h2 { margin-bottom: 15px; color: #35103f; }
         .modal-content .form-group { margin-bottom: 14px; }
         .modal-content label { display: block; font-weight: 500; margin-bottom: 4px; font-size: 13px; }
         .modal-content input, .modal-content textarea {
@@ -167,10 +166,10 @@
             padding: 10px 14px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Figtree', sans-serif;
             font-size: 14px;
         }
-        .modal-content input:focus, .modal-content textarea:focus { outline: none; border-color: #2d6a4f; }
+        .modal-content input:focus, .modal-content textarea:focus { outline: none; border-color: #6d2580; }
         .modal-content textarea { min-height: 100px; resize: vertical; }
         .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
         .modal-actions button { padding: 10px 24px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 500; }
@@ -187,15 +186,15 @@
             animation: slideIn 0.3s ease;
             max-width: 400px;
         }
-        .toast.success { background: #28a745; }
-        .toast.error { background: #dc3545; }
-        .toast.info { background: #007bff; }
+        .toast.success { background: #1f8a70; }
+        .toast.error { background: #c73e5a; }
+        .toast.info { background: #6d2580; }
         @keyframes slideIn {
             from { transform: translateX(100%); opacity: 0; }
             to { transform: translateX(0); opacity: 1; }
         }
 
-        .loading { text-align: center; padding: 40px; color: #999; }
+        .loading { text-align: center; padding: 40px; color: #767d99; }
 
         @media (max-width: 768px) {
             .container { padding: 0 12px; margin: 15px auto; }
@@ -205,6 +204,8 @@
             .modal-content { margin: 12px; padding: 20px; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 
@@ -214,7 +215,7 @@
         <div class="logo">🏫 <span>MEZANEYO</span> Forum</div>
         <ul class="nav-links">
             <li><a href="#" onclick="goBack()">← Back</a></li>
-            <li><span id="userRole" style="color:#4caf50;font-size:13px;"></span></li>
+            <li><span id="userRole" style="color:#ff6b3d;font-size:13px;"></span></li>
             <li><button class="btn-back" onclick="logout()">Logout</button></li>
         </ul>
     </div>
@@ -223,7 +224,7 @@
 <div class="container">
     <!-- Forum Header -->
     <div class="forum-header">
-        <h1 id="forumTitle">💬 Class Forum</h1>
+        <h1 id="forumTitle">Class Forum</h1>
         <div class="meta" id="forumMeta">Loading forum details...</div>
         <div class="actions">
             <button class="btn btn-primary" onclick="openNewPostModal()">+ New Post</button>
@@ -240,7 +241,7 @@
 <!-- New Post Modal -->
 <div class="modal" id="newPostModal">
     <div class="modal-content">
-        <h2>📝 Create New Post</h2>
+        <h2>Create New Post</h2>
         <div class="form-group">
             <label>Title (optional)</label>
             <input type="text" id="postTitle" placeholder="Enter post title (optional)">
@@ -259,7 +260,7 @@
 <!-- Reply Modal -->
 <div class="modal" id="replyModal">
     <div class="modal-content">
-        <h2>💬 Reply to Post</h2>
+        <h2>Reply to Post</h2>
         <div class="form-group">
             <label>Your Reply *</label>
             <textarea id="replyContent" placeholder="Write your reply..."></textarea>
@@ -397,7 +398,7 @@ async function loadPosts() {
                 <div class="empty-state">
                     <div class="icon">💬</div>
                     <p>Forum is being set up.</p>
-                    <p style="font-size:13px;color:#999;margin-top:5px;">Check back soon!</p>
+                    <p style="font-size:13px;color:#767d99;margin-top:5px;">Check back soon!</p>
                 </div>
             `;
         } else {
@@ -453,7 +454,7 @@ function renderPosts() {
                 </div>
                 <div class="replies-section">
                     ${renderReplies(post)}
-                    ${post.replies && post.replies.length > 0 ? `<div style="margin-top:8px;font-size:12px;color:#999;">${post.replies.length} replies</div>` : ''}
+                    ${post.replies && post.replies.length > 0 ? `<div style="margin-top:8px;font-size:12px;color:#767d99;">${post.replies.length} replies</div>` : ''}
                 </div>
             </div>
         `;

@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - MEZANEYO School</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Poppins', sans-serif; background: #f0f4f8; }
+        body { font-family: 'Figtree', sans-serif; background: #f1e8f4; }
 
         .navbar {
-            background: #1a2a3a;
+            background: #35103f;
             padding: 15px 0;
             position: sticky;
             top: 0;
@@ -26,10 +25,10 @@
             align-items: center;
         }
         .logo { display: flex; align-items: center; gap: 12px; color: white; font-size: 22px; font-weight: 700; }
-        .logo span { color: #4caf50; }
+        .logo span { color: #ff6b3d; }
         .nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
-        .nav-links a { color: #c8d6e5; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 14px; }
-        .nav-links a:hover { color: #4caf50; }
+        .nav-links a { color: #e4d8ea; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 14px; }
+        .nav-links a:hover { color: #ff6b3d; }
         .mobile-menu { display: none; color: white; font-size: 28px; cursor: pointer; }
 
         .signup-container {
@@ -40,36 +39,36 @@
             border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
-        .signup-container h2 { text-align: center; color: #1a2a3a; margin-bottom: 8px; font-size: 28px; }
-        .signup-container .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 14px; }
+        .signup-container h2 { text-align: center; color: #35103f; margin-bottom: 8px; font-size: 28px; }
+        .signup-container .subtitle { text-align: center; color: #5d6480; margin-bottom: 30px; font-size: 14px; }
         
         .form-group { margin-bottom: 18px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; font-size: 14px; }
-        .form-group label .required { color: #dc3545; }
+        .form-group label .required { color: #c73e5a; }
         .form-group input, .form-group select {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #e4d8ea;
             border-radius: 8px;
             font-size: 15px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Figtree', sans-serif;
             transition: border-color 0.3s;
             background: white;
         }
         .form-group input:focus, .form-group select:focus {
             outline: none;
-            border-color: #2d6a4f;
+            border-color: #6d2580;
             box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
         }
-        .form-group input.error { border-color: #dc3545; }
-        .form-group .error-text { color: #dc3545; font-size: 12px; margin-top: 4px; display: none; }
-        .form-group .help-text { color: #999; font-size: 12px; margin-top: 4px; }
+        .form-group input.error { border-color: #c73e5a; }
+        .form-group .error-text { color: #c73e5a; font-size: 12px; margin-top: 4px; display: none; }
+        .form-group .help-text { color: #767d99; font-size: 12px; margin-top: 4px; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
 
         .btn-signup {
             width: 100%;
             padding: 14px;
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             border: none;
             border-radius: 8px;
@@ -79,11 +78,11 @@
             transition: background 0.3s;
             margin-top: 10px;
         }
-        .btn-signup:hover { background: #1b4332; }
-        .btn-signup:disabled { background: #999; cursor: not-allowed; }
+        .btn-signup:hover { background: #571c66; }
+        .btn-signup:disabled { background: #767d99; cursor: not-allowed; }
 
-        .login-link { text-align: center; margin-top: 20px; color: #666; font-size: 14px; }
-        .login-link a { color: #2d6a4f; font-weight: 600; text-decoration: none; }
+        .login-link { text-align: center; margin-top: 20px; color: #5d6480; font-size: 14px; }
+        .login-link a { color: #6d2580; font-weight: 600; text-decoration: none; }
         .login-link a:hover { text-decoration: underline; }
 
         .success-msg {
@@ -109,7 +108,7 @@
             height: 4px;
             border-radius: 2px;
             margin-top: 8px;
-            background: #e0e0e0;
+            background: #e4d8ea;
             transition: width 0.3s;
         }
         .password-strength .bar {
@@ -118,25 +117,25 @@
             transition: width 0.3s, background 0.3s;
             width: 0%;
         }
-        .password-strength .bar.weak { width: 33%; background: #dc3545; }
+        .password-strength .bar.weak { width: 33%; background: #c73e5a; }
         .password-strength .bar.medium { width: 66%; background: #ffc107; }
-        .password-strength .bar.strong { width: 100%; background: #28a745; }
+        .password-strength .bar.strong { width: 100%; background: #1f8a70; }
 
         .field-group { 
-            background: #f8f9fa; 
+            background: #f6f1f8; 
             padding: 15px; 
             border-radius: 8px; 
             margin-bottom: 15px;
-            border-left: 4px solid #2d6a4f;
+            border-left: 4px solid #6d2580;
         }
-        .field-group h4 { color: #1a2a3a; margin-bottom: 10px; font-size: 15px; }
+        .field-group h4 { color: #35103f; margin-bottom: 10px; font-size: 15px; }
 
-        .terms { font-size: 13px; color: #666; margin-top: 15px; text-align: center; }
-        .terms a { color: #2d6a4f; text-decoration: none; }
+        .terms { font-size: 13px; color: #5d6480; margin-top: 15px; text-align: center; }
+        .terms a { color: #6d2580; text-decoration: none; }
 
         footer {
-            background: #1a2a3a;
-            color: #c8d6e5;
+            background: #35103f;
+            color: #e4d8ea;
             padding: 30px 20px 15px;
             margin-top: 40px;
         }
@@ -151,18 +150,20 @@
         .footer-section h3, .footer-section h4 { color: white; margin-bottom: 10px; }
         .footer-section ul { list-style: none; }
         .footer-section ul li { margin-bottom: 6px; }
-        .footer-section ul li a { color: #c8d6e5; text-decoration: none; }
-        .footer-section ul li a:hover { color: #4caf50; }
-        .footer-bottom { text-align: center; padding-top: 15px; border-top: 1px solid #2d4a5a; font-size: 13px; }
+        .footer-section ul li a { color: #e4d8ea; text-decoration: none; }
+        .footer-section ul li a:hover { color: #ff6b3d; }
+        .footer-bottom { text-align: center; padding-top: 15px; border-top: 1px solid #571c66; font-size: 13px; }
 
         @media (max-width: 768px) {
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #1a2a3a; padding: 20px; gap: 15px; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: #35103f; padding: 20px; gap: 15px; }
             .nav-links.active { display: flex; }
             .mobile-menu { display: block; }
             .signup-container { margin: 20px; padding: 25px; }
             .form-row { grid-template-columns: 1fr; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -177,7 +178,7 @@
     </nav>
 
     <div class="signup-container">
-        <h2>📝 Create Account</h2>
+        <h2>Create Account</h2>
         <p class="subtitle">Join MEZANEYO Online School today!</p>
 
         <div id="successMsg" class="success-msg">✅ <span id="successText">Account created successfully!</span></div>
@@ -245,7 +246,7 @@
                 <div class="field-group">
                     <h4>📖 Subject Selection</h4>
                     <div id="subjectFields">
-                        <p style="color:#999; font-size:13px;">Select your form first to see available subjects.</p>
+                        <p style="color:#767d99; font-size:13px;">Select your form first to see available subjects.</p>
                     </div>
                 </div>
 
@@ -287,7 +288,7 @@
             <div id="adminFields" style="display:none;">
                 <div class="field-group">
                     <h4>🛡️ Admin Details</h4>
-                    <p style="color:#666; font-size:13px;">Admin accounts have full access to the school management system.</p>
+                    <p style="color:#5d6480; font-size:13px;">Admin accounts have full access to the school management system.</p>
                 </div>
             </div>
 
@@ -456,7 +457,7 @@
 
                     if (error) {
                         console.error('Form subjects error:', error);
-                        subjectContainer.innerHTML = '<p style="color:#dc3545;font-size:13px;">❌ Error loading subjects</p>';
+                        subjectContainer.innerHTML = '<p style="color:#c73e5a;font-size:13px;">❌ Error loading subjects</p>';
                         return;
                     }
 
@@ -468,7 +469,7 @@
                         // Compulsory subjects (display only)
                         var compulsory = formSubjects.filter(function(fs) { return fs.is_compulsory; });
                         if (compulsory.length > 0) {
-                            html += '<div style="margin-bottom:12px;padding:10px;background:#e8f5e9;border-radius:6px;">';
+                            html += '<div style="margin-bottom:12px;padding:10px;background:#f1e8f4;border-radius:6px;">';
                             html += '<label style="font-weight:600;font-size:13px;color:#2e7d32;">📚 Compulsory Subjects:</label>';
                             html += '<div style="color:#555;font-size:13px;margin-top:4px;">';
                             var compNames = [];
@@ -513,12 +514,12 @@
                         console.log('✅ Subjects rendered');
 
                     } else {
-                        subjectContainer.innerHTML = '<p style="color:#999;font-size:13px;">No subjects configured for this form.</p>';
+                        subjectContainer.innerHTML = '<p style="color:#767d99;font-size:13px;">No subjects configured for this form.</p>';
                     }
 
                 } catch (error) {
                     console.error('Error loading form subjects:', error);
-                    subjectContainer.innerHTML = '<p style="color:#dc3545;font-size:13px;">❌ Error loading subjects: ' + error.message + '</p>';
+                    subjectContainer.innerHTML = '<p style="color:#c73e5a;font-size:13px;">❌ Error loading subjects: ' + error.message + '</p>';
                 }
             }
         }

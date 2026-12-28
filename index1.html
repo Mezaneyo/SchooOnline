@@ -13,7 +13,7 @@
         }
         body {
             font-family: Arial, sans-serif;
-            background: #f0f4f8;
+            background: #f1e8f4;
             padding: 20px;
         }
         .container {
@@ -25,7 +25,7 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         h1 {
-            color: #1a2a3a;
+            color: #35103f;
             margin-bottom: 20px;
             text-align: center;
         }
@@ -46,7 +46,7 @@
             font-size: 16px;
         }
         button {
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             padding: 12px 24px;
             border: none;
@@ -57,21 +57,21 @@
             width: 100%;
         }
         button:hover {
-            background: #1b4332;
+            background: #571c66;
         }
         button:disabled {
-            background: #999;
+            background: #767d99;
             cursor: not-allowed;
         }
         .student-list {
             margin-top: 30px;
         }
         .student-item {
-            background: #f8f9fa;
+            background: #f6f1f8;
             padding: 12px 16px;
             margin-bottom: 8px;
             border-radius: 6px;
-            border-left: 4px solid #2d6a4f;
+            border-left: 4px solid #6d2580;
             display: flex;
             justify-content: space-between;
         }
@@ -99,21 +99,23 @@
         }
         .loading {
             text-align: center;
-            color: #666;
+            color: #5d6480;
             padding: 10px;
         }
         .badge {
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             padding: 2px 10px;
             border-radius: 20px;
             font-size: 14px;
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
     <div class="container">
-        <h1>📚 Mezaneyo School</h1>
+        <h1>Mezaneyo School</h1>
         
         <!-- Add Student Form -->
         <div class="form-group">
@@ -140,7 +142,7 @@
         
         <!-- Student List -->
         <div class="student-list">
-            <h2>📋 All Students <span id="count" class="badge"></span></h2>
+            <h2>All Students <span id="count" class="badge"></span></h2>
             <div id="studentList"></div>
         </div>
     </div>
@@ -178,7 +180,7 @@
                 countSpan.textContent = data.length;
                 
                 if (data.length === 0) {
-                    listDiv.innerHTML = '<p style="color:#666; text-align:center; padding:20px;">No students yet. Add one above! 📝</p>';
+                    listDiv.innerHTML = '<p style="color:#5d6480; text-align:center; padding:20px;">No students yet. Add one above! 📝</p>';
                     return;
                 }
                 
@@ -187,11 +189,11 @@
                     <div class="student-item">
                         <div>
                             <span class="student-name">${student.full_name}</span>
-                            <span style="margin-left:10px; color:#666;">👨‍👩‍👧 ${student.guardian_name || 'No guardian'}</span>
+                            <span style="margin-left:10px; color:#5d6480;">👨‍👩‍👧 ${student.guardian_name || 'No guardian'}</span>
                         </div>
                         <div>
                             <span class="student-grade">📖 ${student.grade}</span>
-                            ${student.guardian_phone ? `<span style="margin-left:10px; color:#666; font-size:14px;">📞 ${student.guardian_phone}</span>` : ''}
+                            ${student.guardian_phone ? `<span style="margin-left:10px; color:#5d6480; font-size:14px;">📞 ${student.guardian_phone}</span>` : ''}
                         </div>
                     </div>
                 `).join('');

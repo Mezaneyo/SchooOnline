@@ -6,7 +6,6 @@
     <title>MEZANEYO ONLINE SCHOOL | Secondary Education</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* Slideshow Styles */
         .slideshow-container {
@@ -57,7 +56,7 @@
         }
 
         .slideshow-container .slide .overlay h1 .highlight {
-            color: #4caf50;
+            color: #ff6b3d;
         }
 
         .slideshow-container .slide .overlay p {
@@ -79,12 +78,12 @@
         }
 
         .slideshow-container .slide .overlay .btn-primary {
-            background: #4caf50;
+            background: #ff6b3d;
             color: white;
         }
 
         .slideshow-container .slide .overlay .btn-primary:hover {
-            background: #388e3c;
+            background: #e8552a;
             transform: translateY(-2px);
             box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
         }
@@ -97,7 +96,7 @@
 
         .slideshow-container .slide .overlay .btn-secondary:hover {
             background: white;
-            color: #1a2a3a;
+            color: #35103f;
             transform: translateY(-2px);
         }
 
@@ -122,7 +121,7 @@
         }
 
         .slideshow-indicators .dot.active {
-            background: #4caf50;
+            background: #ff6b3d;
             transform: scale(1.2);
         }
 
@@ -164,7 +163,7 @@
             text-align: center;
             font-size: 36px;
             margin-bottom: 50px;
-            color: #1a2a3a;
+            color: #35103f;
         }
 
         .features-grid {
@@ -188,20 +187,20 @@
         }
 
         .feature-icon { font-size: 48px; margin-bottom: 15px; }
-        .feature-card h3 { font-size: 20px; margin-bottom: 10px; color: #1a2a3a; }
-        .feature-card p { color: #666; font-size: 15px; }
+        .feature-card h3 { font-size: 20px; margin-bottom: 10px; color: #35103f; }
+        .feature-card p { color: #5d6480; font-size: 15px; }
 
         /* Popular Courses */
         .courses-section {
             padding: 80px 20px;
-            background: #f0f4f8;
+            background: #f1e8f4;
         }
 
         .courses-section h2 {
             text-align: center;
             font-size: 36px;
             margin-bottom: 50px;
-            color: #1a2a3a;
+            color: #35103f;
         }
 
         .course-grid {
@@ -223,10 +222,10 @@
 
         .course-card:hover { transform: translateY(-5px); }
         .course-card .course-icon { font-size: 40px; margin-bottom: 10px; }
-        .course-card h3 { font-size: 18px; margin-bottom: 8px; color: #1a2a3a; }
-        .course-card p { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .course-card h3 { font-size: 18px; margin-bottom: 8px; color: #35103f; }
+        .course-card p { color: #5d6480; font-size: 14px; margin-bottom: 15px; }
         .course-card .btn {
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             padding: 8px 20px;
             border-radius: 6px;
@@ -236,11 +235,11 @@
             display: inline-block;
             transition: background 0.3s;
         }
-        .course-card .btn:hover { background: #1b4332; }
+        .course-card .btn:hover { background: #571c66; }
 
         /* Navbar */
         .navbar {
-            background: #1a2a3a;
+            background: #35103f;
             padding: 15px 0;
             position: sticky;
             top: 0;
@@ -273,7 +272,7 @@
             object-fit: cover;
         }
 
-        .logo span { color: #4caf50; }
+        .logo span { color: #ff6b3d; }
 
         .nav-links {
             display: flex;
@@ -283,7 +282,7 @@
         }
 
         .nav-links a {
-            color: #c8d6e5;
+            color: #e4d8ea;
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s;
@@ -291,7 +290,7 @@
         }
 
         .nav-links a:hover,
-        .nav-links a.active { color: #4caf50; }
+        .nav-links a.active { color: #ff6b3d; }
 
         .mobile-menu {
             display: none;
@@ -308,7 +307,7 @@
 
         .auth-status .user-name { color: white; font-size: 14px; }
         .auth-status .btn-logout {
-            background: #dc3545;
+            background: #c73e5a;
             color: white;
             border: none;
             padding: 6px 16px;
@@ -317,10 +316,10 @@
             font-size: 13px;
             transition: background 0.3s;
         }
-        .auth-status .btn-logout:hover { background: #c82333; }
+        .auth-status .btn-logout:hover { background: #a92f49; }
 
         .btn-dashboard {
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             border: none;
             padding: 6px 16px;
@@ -330,12 +329,12 @@
             text-decoration: none;
             transition: background 0.3s;
         }
-        .btn-dashboard:hover { background: #1b4332; }
+        .btn-dashboard:hover { background: #571c66; }
 
         /* Footer */
         footer {
-            background: #1a2a3a;
-            color: #c8d6e5;
+            background: #35103f;
+            color: #e4d8ea;
             padding: 50px 20px 20px;
         }
 
@@ -352,9 +351,9 @@
         .footer-section h4 { color: white; font-size: 16px; margin-bottom: 10px; }
         .footer-section ul { list-style: none; }
         .footer-section ul li { margin-bottom: 8px; }
-        .footer-section ul li a { color: #c8d6e5; text-decoration: none; transition: color 0.3s; }
-        .footer-section ul li a:hover { color: #4caf50; }
-        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #2d4a5a; color: #7a8b9e; font-size: 14px; }
+        .footer-section ul li a { color: #e4d8ea; text-decoration: none; transition: color 0.3s; }
+        .footer-section ul li a:hover { color: #ff6b3d; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #571c66; color: #a88bb3; font-size: 14px; }
 
         /* Responsive */
         @media (max-width: 992px) {
@@ -370,7 +369,7 @@
                 top: 70px;
                 left: 0;
                 width: 100%;
-                background: #1a2a3a;
+                background: #35103f;
                 padding: 20px;
                 gap: 15px;
             }
@@ -394,6 +393,8 @@
             .slideshow-container .slide .overlay .btn { padding: 10px 18px; font-size: 14px; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 

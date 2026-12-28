@@ -6,7 +6,6 @@
     <title>Login - MEZANEYO School</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         .login-container {
             max-width: 420px;
@@ -17,27 +16,27 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.1);
         }
         .login-container .logo { text-align: center; margin-bottom: 30px; }
-        .login-container .logo h2 { color: #1a2a3a; font-size: 28px; }
-        .login-container .logo p { color: #666; font-size: 14px; }
+        .login-container .logo h2 { color: #35103f; font-size: 28px; }
+        .login-container .logo p { color: #5d6480; font-size: 14px; }
         .form-group { margin-bottom: 20px; }
         .form-group label { display: block; font-weight: 600; margin-bottom: 6px; color: #333; font-size: 14px; }
         .form-group input {
             width: 100%;
             padding: 12px 16px;
-            border: 2px solid #e0e0e0;
+            border: 2px solid #e4d8ea;
             border-radius: 8px;
             font-size: 15px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Figtree', sans-serif;
             transition: border-color 0.3s;
             background: white;
         }
         .form-group input:focus {
             outline: none;
-            border-color: #2d6a4f;
+            border-color: #6d2580;
             box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
         }
-        .form-group input.error { border-color: #dc3545; }
-        .form-group .error-text { color: #dc3545; font-size: 12px; margin-top: 4px; display: none; }
+        .form-group input.error { border-color: #c73e5a; }
+        .form-group .error-text { color: #c73e5a; font-size: 12px; margin-top: 4px; display: none; }
         .form-options {
             display: flex;
             justify-content: space-between;
@@ -45,13 +44,13 @@
             margin-bottom: 20px;
             font-size: 14px;
         }
-        .form-options label { display: flex; align-items: center; gap: 6px; color: #666; cursor: pointer; }
-        .form-options a { color: #2d6a4f; text-decoration: none; font-weight: 500; }
+        .form-options label { display: flex; align-items: center; gap: 6px; color: #5d6480; cursor: pointer; }
+        .form-options a { color: #6d2580; text-decoration: none; font-weight: 500; }
         .form-options a:hover { text-decoration: underline; }
         .btn-login {
             width: 100%;
             padding: 14px;
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             border: none;
             border-radius: 8px;
@@ -60,10 +59,10 @@
             cursor: pointer;
             transition: background 0.3s;
         }
-        .btn-login:hover { background: #1b4332; }
-        .btn-login:disabled { background: #999; cursor: not-allowed; }
-        .signup-link { text-align: center; margin-top: 20px; color: #666; font-size: 14px; }
-        .signup-link a { color: #2d6a4f; font-weight: 600; text-decoration: none; }
+        .btn-login:hover { background: #571c66; }
+        .btn-login:disabled { background: #767d99; cursor: not-allowed; }
+        .signup-link { text-align: center; margin-top: 20px; color: #5d6480; font-size: 14px; }
+        .signup-link a { color: #6d2580; font-weight: 600; text-decoration: none; }
         .signup-link a:hover { text-decoration: underline; }
         .success-msg {
             background: #d4edda;
@@ -97,6 +96,8 @@
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (max-width: 600px) { .login-container { margin: 20px; padding: 25px; } }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
     <nav class="navbar">
@@ -116,7 +117,7 @@
 
     <div class="login-container">
         <div class="logo">
-            <h2>🔐 Welcome Back</h2>
+            <h2>Welcome Back</h2>
             <p>Sign in to your MEZANEYO account</p>
         </div>
 

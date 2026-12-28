@@ -13,7 +13,7 @@
         }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f0f4f8;
+            background: #f1e8f4;
             padding: 20px;
         }
         .container {
@@ -25,14 +25,14 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
         h1 {
-            color: #1a2a3a;
+            color: #35103f;
             margin-bottom: 5px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
         .subtitle {
-            color: #666;
+            color: #5d6480;
             margin-bottom: 25px;
             font-size: 14px;
         }
@@ -59,18 +59,18 @@
         }
         .search-box button {
             padding: 10px 20px;
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             border: none;
             border-radius: 6px;
             cursor: pointer;
         }
         .search-box button:hover {
-            background: #1b4332;
+            background: #571c66;
         }
         .btn-add {
             padding: 10px 24px;
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             border: none;
             border-radius: 6px;
@@ -78,10 +78,10 @@
             cursor: pointer;
         }
         .btn-add:hover {
-            background: #1b4332;
+            background: #571c66;
         }
         .form-section {
-            background: #f8f9fa;
+            background: #f6f1f8;
             padding: 20px;
             border-radius: 8px;
             margin-bottom: 25px;
@@ -125,11 +125,11 @@
             cursor: pointer;
         }
         .btn-save {
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
         }
         .btn-save:hover {
-            background: #1b4332;
+            background: #571c66;
         }
         .btn-cancel {
             background: #6c757d;
@@ -145,28 +145,28 @@
             margin-bottom: 25px;
         }
         .stat-card {
-            background: #f8f9fa;
+            background: #f6f1f8;
             padding: 15px;
             border-radius: 8px;
             text-align: center;
         }
         .stat-card h3 {
             font-size: 28px;
-            color: #2d6a4f;
+            color: #6d2580;
         }
         .stat-card p {
-            color: #666;
+            color: #5d6480;
             font-size: 14px;
         }
         .student-list {
             margin-top: 20px;
         }
         .student-item {
-            background: #f8f9fa;
+            background: #f6f1f8;
             padding: 15px 20px;
             margin-bottom: 8px;
             border-radius: 8px;
-            border-left: 4px solid #2d6a4f;
+            border-left: 4px solid #6d2580;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -183,7 +183,7 @@
             font-size: 16px;
         }
         .student-details {
-            color: #666;
+            color: #5d6480;
             font-size: 14px;
         }
         .student-actions {
@@ -205,11 +205,11 @@
             background: #e0a800;
         }
         .btn-delete {
-            background: #dc3545;
+            background: #c73e5a;
             color: white;
         }
         .btn-delete:hover {
-            background: #c82333;
+            background: #a92f49;
         }
         .success-msg {
             background: #d4edda;
@@ -229,11 +229,11 @@
         }
         .loading {
             text-align: center;
-            color: #666;
+            color: #5d6480;
             padding: 20px;
         }
         .badge {
-            background: #2d6a4f;
+            background: #6d2580;
             color: white;
             padding: 2px 12px;
             border-radius: 20px;
@@ -242,7 +242,7 @@
         .empty-state {
             text-align: center;
             padding: 40px;
-            color: #999;
+            color: #767d99;
         }
         .empty-state h3 {
             font-size: 20px;
@@ -272,11 +272,13 @@
             }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
     <div class="container">
         <!-- Header -->
-        <h1>📚 Mezaneyo School</h1>
+        <h1>Mezaneyo School</h1>
         <p class="subtitle">Student Management System</p>
 
         <!-- Stats -->
@@ -301,7 +303,7 @@
 
         <!-- Add/Edit Form -->
         <div id="formSection" class="form-section">
-            <h2 id="formTitle">➕ Add New Student</h2>
+            <h2 id="formTitle">Add New Student</h2>
             <div class="form-row">
                 <div class="form-group">
                     <label>Full Name *</label>
@@ -346,7 +348,7 @@
 
         <!-- Student List -->
         <div class="student-list">
-            <h2>📋 All Students <span id="count" class="badge"></span></h2>
+            <h2>All Students <span id="count" class="badge"></span></h2>
             <div id="studentList"></div>
         </div>
     </div>

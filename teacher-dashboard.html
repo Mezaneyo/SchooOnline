@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Dashboard - MEZANEYO LMS</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Poppins', sans-serif; background: #f0f4f8; }
+        body { font-family: 'Figtree', sans-serif; background: #f1e8f4; }
 
         .sidebar {
             width: 260px;
             height: 100vh;
-            background: #1a2a3a;
+            background: #35103f;
             color: white;
             position: fixed;
             top: 0;
@@ -23,8 +22,8 @@
             z-index: 1000;
             transition: transform 0.3s ease;
         }
-        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #2d4a5a; }
-        .sidebar .logo span { color: #4caf50; }
+        .sidebar .logo { font-size: 22px; font-weight: 700; padding: 10px 0 25px 0; border-bottom: 1px solid #571c66; }
+        .sidebar .logo span { color: #ff6b3d; }
         .sidebar nav ul { list-style: none; padding-top: 15px; }
         .sidebar nav ul li {
             padding: 10px 14px;
@@ -34,7 +33,7 @@
             transition: all 0.3s;
             font-size: 14px;
         }
-        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #2d4a5a; }
+        .sidebar nav ul li:hover, .sidebar nav ul li.active { background: #571c66; }
         .sidebar nav ul li .icon { margin-right: 10px; }
         .sidebar nav ul li a { color: white; text-decoration: none; display: block; }
 
@@ -50,14 +49,14 @@
         }
         .header h1 { font-size: 22px; }
         .header-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-        .btn-logout { background: #dc3545; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .btn { background: #2d6a4f; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn-logout { background: #c73e5a; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .btn { background: #6d2580; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 14px; }
         .btn:hover { opacity: 0.85; }
-        .btn-danger { background: #dc3545; }
+        .btn-danger { background: #c73e5a; }
         .btn-warning { background: #ffc107; color: #333; }
         .btn-sm { padding: 4px 12px; font-size: 12px; }
-        .btn-primary { background: #007bff; }
-        .btn-success { background: #28a745; }
+        .btn-primary { background: #6d2580; }
+        .btn-success { background: #1f8a70; }
 
         .stats-grid {
             display: grid;
@@ -71,8 +70,8 @@
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
-        .stat-card h3 { font-size: 28px; color: #1a2a3a; }
-        .stat-card p { color: #666; font-size: 13px; }
+        .stat-card h3 { font-size: 28px; color: #35103f; }
+        .stat-card p { color: #5d6480; font-size: 13px; }
         .stat-card .icon { font-size: 24px; }
 
         .section {
@@ -87,10 +86,10 @@
 
         table { width: 100%; border-collapse: collapse; font-size: 14px; }
         table th, table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #eee; }
-        table th { background: #f8f9fa; font-weight: 600; }
+        table th { background: #f6f1f8; font-weight: 600; }
 
         .live-badge {
-            background: #dc3545;
+            background: #c73e5a;
             color: white;
             padding: 2px 10px;
             border-radius: 20px;
@@ -101,7 +100,7 @@
 
         .menu-toggle {
             display: none;
-            background: #1a2a3a;
+            background: #35103f;
             color: white;
             border: none;
             padding: 8px 15px;
@@ -152,13 +151,13 @@
             padding: 8px 12px;
             border: 1px solid #ddd;
             border-radius: 6px;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Figtree', sans-serif;
             font-size: 14px;
         }
         .modal-content textarea { min-height: 80px; }
         .modal-actions { display: flex; gap: 10px; margin-top: 15px; }
         .modal-actions button { padding: 8px 20px; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
-        .btn-save { background: #2d6a4f; color: white; }
+        .btn-save { background: #6d2580; color: white; }
         .btn-cancel { background: #6c757d; color: white; }
 
         .success-msg, .error-msg { padding: 10px; border-radius: 6px; margin: 10px 0; display: none; font-size: 14px; }
@@ -175,7 +174,7 @@
             margin-bottom: 12px;
         }
         .lesson-card h4, .assignment-card h4, .quiz-card h4, .forum-card h4 { margin-bottom: 5px; }
-        .lesson-card .meta, .assignment-card .meta, .quiz-card .meta, .forum-card .meta { color: #666; font-size: 12px; }
+        .lesson-card .meta, .assignment-card .meta, .quiz-card .meta, .forum-card .meta { color: #5d6480; font-size: 12px; }
 
         .badge-present { background: #d4edda; color: #155724; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
         .badge-absent { background: #f8d7da; color: #721c24; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
@@ -196,6 +195,8 @@
             .header-right { width: 100%; justify-content: space-between; }
         }
     </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Sora:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 
@@ -226,11 +227,11 @@
     <div class="header">
         <div style="display:flex; align-items:center; gap:10px;">
             <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">☰</button>
-            <h1 id="pageTitle">📊 Dashboard</h1>
+            <h1 id="pageTitle">Dashboard</h1>
         </div>
         <div class="header-right">
             <span id="teacherName" style="font-weight:500;"></span>
-            <span id="teacherForm" style="font-weight:400;color:#666;font-size:13px;"></span>
+            <span id="teacherForm" style="font-weight:400;color:#5d6480;font-size:13px;"></span>
             <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
         </div>
     </div>
@@ -247,12 +248,12 @@
             <div class="stat-card"><div class="icon">📹</div><h3 id="liveSessions">0</h3><p>Live Sessions</p></div>
         </div>
         <div class="section">
-            <h2>📋 Recent Activity</h2>
-            <div id="recentActivity"><p style="color:#999;">Loading...</p></div>
+            <h2>Recent Activity</h2>
+            <div id="recentActivity"><p style="color:#767d99;">Loading...</p></div>
         </div>
         <div class="section">
-            <h2>📢 Recent Announcements</h2>
-            <div id="recentAnnouncements"><p style="color:#999;">Loading...</p></div>
+            <h2>Recent Announcements</h2>
+            <div id="recentAnnouncements"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -260,18 +261,18 @@
     <div id="tab-announcements" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📢 Announcements</h2>
+                <h2>Announcements</h2>
                 <button class="btn" onclick="openModal('announcementModal')">+ Post Announcement</button>
             </div>
-            <div id="announcementsList"><p style="color:#999;">Loading...</p></div>
+            <div id="announcementsList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
     <!-- MESSAGES -->
     <div id="tab-messages" class="tab-content">
         <div class="section">
-            <h2>💬 Messages from Students</h2>
-            <div id="messagesList"><p style="color:#999;">Loading...</p></div>
+            <h2>Messages from Students</h2>
+            <div id="messagesList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -279,21 +280,21 @@
     <div id="tab-live" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📹 Live Classes</h2>
+                <h2>Live Classes</h2>
                 <button class="btn" onclick="openModal('liveModal')">+ Go Live Now</button>
             </div>
-            <div id="liveList"><p style="color:#999;">Loading...</p></div>
+            <div id="liveList"><p style="color:#767d99;">Loading...</p></div>
         </div>
         <div class="section">
             <div class="section-header">
-                <h2>🖊️ Interactive Whiteboard</h2>
+                <h2>Interactive Whiteboard</h2>
                 <button class="btn btn-primary" onclick="openModal('whiteboardModal')">+ Start Whiteboard</button>
             </div>
-            <div id="whiteboardList"><p style="color:#999;">No active whiteboard sessions</p></div>
+            <div id="whiteboardList"><p style="color:#767d99;">No active whiteboard sessions</p></div>
         </div>
         <div class="section">
-            <h2>📹 Recorded Sessions</h2>
-            <div id="recordingsList"><p style="color:#999;">No recordings saved</p></div>
+            <h2>Recorded Sessions</h2>
+            <div id="recordingsList"><p style="color:#767d99;">No recordings saved</p></div>
         </div>
     </div>
 
@@ -301,10 +302,10 @@
     <div id="tab-lessons" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📖 My Lessons</h2>
+                <h2>My Lessons</h2>
                 <button class="btn" onclick="openModal('lessonModal')">+ Create Lesson</button>
             </div>
-            <div id="lessonList"><p style="color:#999;">Loading...</p></div>
+            <div id="lessonList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -312,10 +313,10 @@
     <div id="tab-assignments" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📝 Assignments</h2>
+                <h2>Assignments</h2>
                 <button class="btn" onclick="openModal('assignmentModal')">+ Create Assignment</button>
             </div>
-            <div id="assignmentList"><p style="color:#999;">Loading...</p></div>
+            <div id="assignmentList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -323,18 +324,18 @@
     <div id="tab-quizzes" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>🧪 Quizzes</h2>
+                <h2>Quizzes</h2>
                 <button class="btn" onclick="openModal('quizModal')">+ Create Quiz</button>
             </div>
-            <div id="quizList"><p style="color:#999;">Loading...</p></div>
+            <div id="quizList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
     <!-- Q&A -->
     <div id="tab-qa" class="tab-content">
         <div class="section">
-            <h2>❓ Student Questions</h2>
-            <div id="qaList"><p style="color:#999;">Loading...</p></div>
+            <h2>Student Questions</h2>
+            <div id="qaList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -342,26 +343,26 @@
     <div id="tab-forums" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>💬 Class Forums</h2>
+                <h2>Class Forums</h2>
                 <button class="btn" onclick="openModal('forumModal')">+ Create Forum</button>
             </div>
-            <div id="forumList"><p style="color:#999;">Loading...</p></div>
+            <div id="forumList"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
     <!-- STUDENTS -->
     <div id="tab-students" class="tab-content">
         <div class="section">
-            <h2>👨‍🎓 My Students</h2>
-            <div id="studentTable"><p style="color:#999;">Loading...</p></div>
+            <h2>‍🎓 My Students</h2>
+            <div id="studentTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
     <!-- ATTENDANCE -->
     <div id="tab-attendance" class="tab-content">
         <div class="section">
-            <h2>📅 Attendance</h2>
-            <div id="attendanceTable"><p style="color:#999;">Loading...</p></div>
+            <h2>Attendance</h2>
+            <div id="attendanceTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 
@@ -369,10 +370,10 @@
     <div id="tab-grades" class="tab-content">
         <div class="section">
             <div class="section-header">
-                <h2>📈 Grades</h2>
+                <h2>Grades</h2>
                 <button class="btn" onclick="openModal('gradeModal')">+ Add Grade</button>
             </div>
-            <div id="gradesTable"><p style="color:#999;">Loading...</p></div>
+            <div id="gradesTable"><p style="color:#767d99;">Loading...</p></div>
         </div>
     </div>
 </div>
@@ -384,7 +385,7 @@
 <!-- ANNOUNCEMENT MODAL -->
 <div id="announcementModal" class="modal">
     <div class="modal-content">
-        <h2>📢 Post Announcement</h2>
+        <h2>Post Announcement</h2>
         <div class="form-group"><label>Title *</label><input type="text" id="annTitle" placeholder="Announcement title"></div>
         <div class="form-group"><label>Content *</label><textarea id="annContent" rows="4" placeholder="Write your announcement..."></textarea></div>
         <div class="form-group"><label>Target</label>
@@ -404,7 +405,7 @@
 <!-- LIVE MODAL -->
 <div id="liveModal" class="modal">
     <div class="modal-content">
-        <h2>📹 Go Live</h2>
+        <h2>Go Live</h2>
         <div class="form-group"><label>Class</label><select id="liveClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="liveSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="liveTitle" placeholder="e.g., Algebra Revision"></div>
@@ -419,7 +420,7 @@
 <!-- WHITEBOARD MODAL -->
 <div id="whiteboardModal" class="modal">
     <div class="modal-content">
-        <h2>🖊️ Start Whiteboard</h2>
+        <h2>Start Whiteboard</h2>
         <div class="form-group"><label>Class</label><select id="wbClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="wbSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Session Name</label><input type="text" id="wbTitle" placeholder="e.g., Algebra Revision"></div>
@@ -434,7 +435,7 @@
 <!-- LESSON MODAL -->
 <div id="lessonModal" class="modal">
     <div class="modal-content">
-        <h2>📖 Create Lesson</h2>
+        <h2>Create Lesson</h2>
         <div class="form-group"><label>Class</label><select id="lessonClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="lessonSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="lessonTitle" placeholder="Lesson title"></div>
@@ -459,7 +460,7 @@
 <!-- ASSIGNMENT MODAL -->
 <div id="assignmentModal" class="modal">
     <div class="modal-content">
-        <h2>📝 Create Assignment</h2>
+        <h2>Create Assignment</h2>
         <div class="form-group"><label>Class</label><select id="assignmentClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="assignmentSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="assignmentTitle" placeholder="Assignment title"></div>
@@ -476,7 +477,7 @@
 <!-- QUIZ MODAL -->
 <div id="quizModal" class="modal">
     <div class="modal-content">
-        <h2>🧪 Create Quiz</h2>
+        <h2>Create Quiz</h2>
         <div class="form-group"><label>Class</label><select id="quizClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Subject</label><select id="quizSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="quizTitle" placeholder="Quiz title"></div>
@@ -493,7 +494,7 @@
 <!-- FORUM MODAL -->
 <div id="forumModal" class="modal">
     <div class="modal-content">
-        <h2>💬 Create Forum</h2>
+        <h2>Create Forum</h2>
         <div class="form-group"><label>Class</label><select id="forumClass"><option>Select Class</option></select></div>
         <div class="form-group"><label>Title</label><input type="text" id="forumTitle" placeholder="Forum title"></div>
         <div class="form-group"><label>Description</label><textarea id="forumDesc" rows="3" placeholder="Describe the forum..."></textarea></div>
@@ -507,7 +508,7 @@
 <!-- GRADE MODAL -->
 <div id="gradeModal" class="modal">
     <div class="modal-content">
-        <h2>📈 Add Grade</h2>
+        <h2>Add Grade</h2>
         <div class="form-group"><label>Student</label><select id="gStudent"><option>Select Student</option></select></div>
         <div class="form-group"><label>Subject</label><select id="gSubject"><option>Select Subject</option></select></div>
         <div class="form-group"><label>Score (%)</label><input type="number" id="gScore" placeholder="85" min="0" max="100"></div>
@@ -529,31 +530,31 @@
 
 <!-- Analytics Section -->
 <div class="section">
-    <h2>📊 Class Analytics</h2>
+    <h2>Class Analytics</h2>
     <div id="analyticsContainer">Loading analytics...</div>
 </div>
 
 <!-- Attendance Summary -->
 <div class="section">
-    <h2>📅 Today's Attendance</h2>
+    <h2>Today's Attendance</h2>
     <div id="attendanceSummary">Loading...</div>
 </div>
 
 <!-- Assignment Completion -->
 <div class="section">
-    <h2>📝 Assignment Completion</h2>
+    <h2>Assignment Completion</h2>
     <div id="assignmentCompletion">Loading...</div>
 </div>
 
 <!-- Upcoming Classes -->
 <div class="section">
-    <h2>📅 Upcoming Live Classes</h2>
+    <h2>Upcoming Live Classes</h2>
     <div id="upcomingClasses">Loading...</div>
 </div>
 
 <!-- Pending Submissions -->
 <div class="section">
-    <h2>📝 Pending Submissions</h2>
+    <h2>Pending Submissions</h2>
     <div id="pendingSubmissions">Loading...</div>
 </div>
 
@@ -827,10 +828,10 @@ async function loadRecentAnnouncements() {
             }
             container.innerHTML = html;
         } else {
-            container.innerHTML = '<p style="color:#999;">No announcements yet.</p>';
+            container.innerHTML = '<p style="color:#767d99;">No announcements yet.</p>';
         }
     } catch (error) {
-        container.innerHTML = '<p style="color:#999;">Error loading announcements.</p>';
+        container.innerHTML = '<p style="color:#767d99;">Error loading announcements.</p>';
     }
 }
 
@@ -862,11 +863,11 @@ async function loadAnnouncements() {
             }
             container.innerHTML = html;
         } else {
-            container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No announcements yet.</p>';
+            container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No announcements yet.</p>';
         }
     } catch (error) {
         console.error('Announcements error:', error);
-        document.getElementById('announcementsList').innerHTML = '<p style="color:#999;">Error loading announcements.</p>';
+        document.getElementById('announcementsList').innerHTML = '<p style="color:#767d99;">Error loading announcements.</p>';
     }
 }
 
@@ -953,11 +954,11 @@ async function loadMessages() {
             }
             container.innerHTML = html;
         } else {
-            container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No messages from students.</p>';
+            container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No messages from students.</p>';
         }
     } catch (error) {
         console.error('Messages error:', error);
-        document.getElementById('messagesList').innerHTML = '<p style="color:#999;">Error loading messages.</p>';
+        document.getElementById('messagesList').innerHTML = '<p style="color:#767d99;">Error loading messages.</p>';
     }
 }
 
@@ -1063,7 +1064,7 @@ async function loadLessons() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;">No lessons created yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;">No lessons created yet.</p>';
     }
 }
 
@@ -1142,8 +1143,8 @@ async function loadLives() {
         for (var i = 0; i < data.length; i++) {
             var l = data[i];
             html += `<div style="padding:12px;border:1px solid #eee;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">`;
-            html += `<div><strong>${l.title}</strong> ${l.is_active ? '<span class="live-badge">🔴 LIVE</span>' : '<span style="color:#999;">Ended</span>'}`;
-            html += `<div style="color:#666;font-size:12px;">${new Date(l.scheduled_at).toLocaleString()}</div></div>`;
+            html += `<div><strong>${l.title}</strong> ${l.is_active ? '<span class="live-badge">🔴 LIVE</span>' : '<span style="color:#767d99;">Ended</span>'}`;
+            html += `<div style="color:#5d6480;font-size:12px;">${new Date(l.scheduled_at).toLocaleString()}</div></div>`;
             if (l.is_active) {
                 html += `<div><button class="btn btn-sm" onclick="joinLive('${l.room_id}')">Join</button>`;
                 html += `<button class="btn btn-danger btn-sm" onclick="endLive('${l.id}')">End</button></div>`;
@@ -1152,7 +1153,7 @@ async function loadLives() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;">No live sessions created yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;">No live sessions created yet.</p>';
     }
 }
 
@@ -1227,7 +1228,7 @@ async function loadWhiteboardSessions() {
                 <div style="padding:10px;border:1px solid #eee;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                     <div>
                         <strong>🖊️ ${s.session_name}</strong>
-                        <div style="color:#666;font-size:12px;">Code: ${s.session_code} • Started: ${new Date(s.started_at).toLocaleTimeString()}</div>
+                        <div style="color:#5d6480;font-size:12px;">Code: ${s.session_code} • Started: ${new Date(s.started_at).toLocaleTimeString()}</div>
                     </div>
                     <div>
                         <button class="btn btn-sm btn-primary" onclick="joinWhiteboard('${s.session_code}','${s.id}','teacher')">🖊️ Join</button>
@@ -1238,7 +1239,7 @@ async function loadWhiteboardSessions() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;">No active whiteboard sessions</p>';
+        container.innerHTML = '<p style="color:#767d99;">No active whiteboard sessions</p>';
     }
 }
 
@@ -1272,7 +1273,7 @@ async function loadRecordings() {
     
     if (error) {
         console.error('Recordings error:', error);
-        document.getElementById('recordingsList').innerHTML = '<p style="color:#999;">Error loading recordings.</p>';
+        document.getElementById('recordingsList').innerHTML = '<p style="color:#767d99;">Error loading recordings.</p>';
         return;
     }
     
@@ -1297,8 +1298,8 @@ async function loadRecordings() {
                     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
                         <div>
                             <strong>📹 ${sessionName}</strong>
-                            <div style="color:#666;font-size:12px;">${date} at ${time}</div>
-                            ${r.recording_url ? `<div style="color:#999;font-size:11px;word-break:break-all;">🔗 ${r.recording_url}</div>` : ''}
+                            <div style="color:#5d6480;font-size:12px;">${date} at ${time}</div>
+                            ${r.recording_url ? `<div style="color:#767d99;font-size:11px;word-break:break-all;">🔗 ${r.recording_url}</div>` : ''}
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
                             ${r.recording_url ? `
@@ -1310,7 +1311,7 @@ async function loadRecordings() {
                         </div>
                     </div>
                     ${r.recording_url && !r.recording_url.includes('youtube.com') && !r.recording_url.includes('vimeo.com') ? `
-                        <div style="margin-top:10px;background:#f8f9fa;border-radius:6px;padding:8px;">
+                        <div style="margin-top:10px;background:#f6f1f8;border-radius:6px;padding:8px;">
                             <video controls style="width:100%;max-height:200px;border-radius:6px;" preload="metadata">
                                 <source src="${r.recording_url}" type="video/mp4">
                                 Your browser does not support the video tag.
@@ -1332,7 +1333,7 @@ async function loadRecordings() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No recordings saved yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No recordings saved yet.</p>';
     }
 }
 
@@ -1359,7 +1360,7 @@ function playRecordingTeacher(url) {
                 Your browser does not support the video tag.
             </video>
             <button onclick="this.parentElement.parentElement.remove()" 
-                    style="position:absolute;top:20px;right:20px;background:#dc3545;color:white;border:none;
+                    style="position:absolute;top:20px;right:20px;background:#c73e5a;color:white;border:none;
                            padding:10px 20px;border-radius:6px;cursor:pointer;font-size:16px;">
                 ✕ Close
             </button>
@@ -1437,7 +1438,7 @@ async function loadAssignments() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;">No assignments created yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;">No assignments created yet.</p>';
     }
 }
 
@@ -1527,7 +1528,7 @@ async function loadQuizzes() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;">No quizzes created yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;">No quizzes created yet.</p>';
     }
 }
 
@@ -1557,7 +1558,7 @@ async function loadQA() {
         for (var i = 0; i < data.length; i++) {
             var q = data[i];
             html += `<div class="question-item"><div class="q">❓ ${q.question}</div>`;
-            html += `<div style="font-size:12px;color:#666;">${q.students?.full_name || 'Student'} • ${new Date(q.created_at).toLocaleDateString()}</div>`;
+            html += `<div style="font-size:12px;color:#5d6480;">${q.students?.full_name || 'Student'} • ${new Date(q.created_at).toLocaleDateString()}</div>`;
             if (q.is_answered) {
                 html += `<div class="a">✅ Answered</div>`;
             } else {
@@ -1568,7 +1569,7 @@ async function loadQA() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;">No questions from students yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;">No questions from students yet.</p>';
     }
 }
 
@@ -1641,7 +1642,7 @@ async function loadForums() {
         }
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;">No forums created yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;">No forums created yet.</p>';
     }
 }
 
@@ -1680,7 +1681,7 @@ async function loadStudents() {
         html += '</tbody></table>';
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No students found in your class.</p>';
+        container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No students found in your class.</p>';
     }
 }
 
@@ -1695,7 +1696,7 @@ async function loadAttendance() {
     var { data: students } = await query;
     
     if (!students || students.length === 0) {
-        document.getElementById('attendanceTable').innerHTML = '<p style="color:#999;">No students found.</p>';
+        document.getElementById('attendanceTable').innerHTML = '<p style="color:#767d99;">No students found.</p>';
         return;
     }
     
@@ -1790,7 +1791,7 @@ async function loadGrades() {
         html += '</tbody></table>';
         container.innerHTML = html;
     } else {
-        container.innerHTML = '<p style="color:#999;padding:20px;text-align:center;">No grades recorded yet.</p>';
+        container.innerHTML = '<p style="color:#767d99;padding:20px;text-align:center;">No grades recorded yet.</p>';
     }
 }
 
@@ -2037,21 +2038,21 @@ async function loadUpcomingClasses() {
                         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
                             <div>
                                 <strong>${c.title}</strong>
-                                <div style="color:#666;font-size:12px;">
+                                <div style="color:#5d6480;font-size:12px;">
                                     📚 ${c.classes?.class_name || 'N/A'} • 📖 ${c.subjects?.name || 'N/A'}
                                 </div>
-                                <div style="color:#999;font-size:12px;">
+                                <div style="color:#767d99;font-size:12px;">
                                     📅 ${new Date(c.scheduled_at).toLocaleString()}
                                 </div>
                             </div>
-                            <span style="background:#28a745;color:white;padding:2px 12px;border-radius:20px;font-size:11px;">
+                            <span style="background:#1f8a70;color:white;padding:2px 12px;border-radius:20px;font-size:11px;">
                                 Scheduled
                             </span>
                         </div>
                     </div>
                 `).join('');
             } else {
-                container.innerHTML = '<p style="color:#999;">No upcoming classes scheduled.</p>';
+                container.innerHTML = '<p style="color:#767d99;">No upcoming classes scheduled.</p>';
             }
         }
     } catch (error) {
@@ -2077,7 +2078,7 @@ async function loadPendingSubmissions() {
                         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;">
                             <div>
                                 <strong>${s.students?.full_name || 'Student'}</strong>
-                                <div style="color:#666;font-size:12px;">
+                                <div style="color:#5d6480;font-size:12px;">
                                     📝 ${s.assignments?.title || 'Assignment'} • 
                                     📅 ${new Date(s.submitted_at).toLocaleDateString()}
                                 </div>
@@ -2088,13 +2089,13 @@ async function loadPendingSubmissions() {
                                 </button>
                             </div>
                         </div>
-                        ${s.submission_url ? `<div style="margin-top:5px;font-size:12px;color:#999;">
+                        ${s.submission_url ? `<div style="margin-top:5px;font-size:12px;color:#767d99;">
                             📎 <a href="${s.submission_url}" target="_blank">View Submission</a>
                         </div>` : ''}
                     </div>
                 `).join('');
             } else {
-                container.innerHTML = '<p style="color:#999;">No pending submissions.</p>';
+                container.innerHTML = '<p style="color:#767d99;">No pending submissions.</p>';
             }
         }
     } catch (error) {

@@ -9,9 +9,9 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background: #f8f9fa;
-    color: #1a2a3a;
+    font-family: 'Figtree', sans-serif;
+    background: #f6f1f8;
+    color: #35103f;
     line-height: 1.6;
 }
 
@@ -19,7 +19,7 @@ body {
    NAVBAR
    ============================================ */
 .navbar {
-    background: #1a2a3a;
+    background: #35103f;
     padding: 15px 0;
     position: sticky;
     top: 0;
@@ -52,7 +52,7 @@ body {
 }
 
 .logo span {
-    color: #4caf50;
+    color: #ff6b3d;
 }
 
 .nav-links {
@@ -63,7 +63,7 @@ body {
 }
 
 .nav-links a {
-    color: #c8d6e5;
+    color: #e4d8ea;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s;
@@ -72,7 +72,7 @@ body {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: #4caf50;
+    color: #ff6b3d;
 }
 
 .mobile-menu {
@@ -95,7 +95,7 @@ body {
 }
 
 .auth-status .btn-logout {
-    background: #dc3545;
+    background: #c73e5a;
     color: white;
     border: none;
     padding: 6px 16px;
@@ -106,11 +106,11 @@ body {
 }
 
 .auth-status .btn-logout:hover {
-    background: #c82333;
+    background: #a92f49;
 }
 
 .btn-dashboard {
-    background: #2d6a4f;
+    background: #6d2580;
     color: white;
     border: none;
     padding: 6px 16px;
@@ -122,14 +122,14 @@ body {
 }
 
 .btn-dashboard:hover {
-    background: #1b4332;
+    background: #571c66;
 }
 
 /* ============================================
    HERO SECTION
    ============================================ */
 .hero {
-    background: linear-gradient(135deg, #1a2a3a 0%, #2d6a4f 100%);
+    background: linear-gradient(135deg, #35103f 0%, #6d2580 100%);
     color: white;
     padding: 100px 20px;
     text-align: center;
@@ -151,12 +151,12 @@ body {
 }
 
 .hero h1 .highlight {
-    color: #4caf50;
+    color: #ff6b3d;
 }
 
 .hero p {
     font-size: 20px;
-    color: #c8d6e5;
+    color: #e4d8ea;
     margin-bottom: 30px;
     max-width: 600px;
     margin-left: auto;
@@ -181,12 +181,12 @@ body {
 }
 
 .btn-primary {
-    background: #4caf50;
+    background: #ff6b3d;
     color: white;
 }
 
 .btn-primary:hover {
-    background: #388e3c;
+    background: #e8552a;
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
 }
@@ -199,7 +199,7 @@ body {
 
 .btn-secondary:hover {
     background: white;
-    color: #1a2a3a;
+    color: #35103f;
     transform: translateY(-2px);
 }
 
@@ -221,7 +221,7 @@ body {
     text-align: center;
     font-size: 36px;
     margin-bottom: 50px;
-    color: #1a2a3a;
+    color: #35103f;
 }
 
 .features-grid {
@@ -252,11 +252,11 @@ body {
 .feature-card h3 {
     font-size: 20px;
     margin-bottom: 10px;
-    color: #1a2a3a;
+    color: #35103f;
 }
 
 .feature-card p {
-    color: #666;
+    color: #5d6480;
     font-size: 15px;
 }
 
@@ -265,14 +265,14 @@ body {
    ============================================ */
 .popular-courses {
     padding: 80px 20px;
-    background: #f0f4f8;
+    background: #f1e8f4;
 }
 
 .popular-courses h2 {
     text-align: center;
     font-size: 36px;
     margin-bottom: 50px;
-    color: #1a2a3a;
+    color: #35103f;
 }
 
 .course-grid {
@@ -304,17 +304,17 @@ body {
 .course-card h3 {
     font-size: 18px;
     margin-bottom: 8px;
-    color: #1a2a3a;
+    color: #35103f;
 }
 
 .course-card p {
-    color: #666;
+    color: #5d6480;
     font-size: 14px;
     margin-bottom: 15px;
 }
 
 .course-card .btn {
-    background: #2d6a4f;
+    background: #6d2580;
     color: white;
     padding: 8px 20px;
     border-radius: 6px;
@@ -326,15 +326,15 @@ body {
 }
 
 .course-card .btn:hover {
-    background: #1b4332;
+    background: #571c66;
 }
 
 /* ============================================
    FOOTER
    ============================================ */
 footer {
-    background: #1a2a3a;
-    color: #c8d6e5;
+    background: #35103f;
+    color: #e4d8ea;
     padding: 50px 20px 20px;
 }
 
@@ -368,20 +368,20 @@ footer {
 }
 
 .footer-section ul li a {
-    color: #c8d6e5;
+    color: #e4d8ea;
     text-decoration: none;
     transition: color 0.3s;
 }
 
 .footer-section ul li a:hover {
-    color: #4caf50;
+    color: #ff6b3d;
 }
 
 .footer-bottom {
     text-align: center;
     padding-top: 20px;
-    border-top: 1px solid #2d4a5a;
-    color: #7a8b9e;
+    border-top: 1px solid #571c66;
+    color: #a88bb3;
     font-size: 14px;
 }
 
@@ -393,7 +393,7 @@ footer {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #1a2a3a 0%, #2d6a4f 100%);
+    background: linear-gradient(135deg, #35103f 0%, #6d2580 100%);
     padding: 20px;
 }
 
@@ -412,12 +412,12 @@ footer {
 }
 
 .auth-container .logo span {
-    color: #2d6a4f;
+    color: #6d2580;
 }
 
 .auth-container h2 {
     text-align: center;
-    color: #1a2a3a;
+    color: #35103f;
     margin-bottom: 25px;
 }
 
@@ -437,23 +437,23 @@ footer {
 .auth-container select {
     width: 100%;
     padding: 12px;
-    border: 2px solid #e0e0e0;
+    border: 2px solid #e4d8ea;
     border-radius: 8px;
     font-size: 16px;
     transition: border-color 0.3s;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Figtree', sans-serif;
 }
 
 .auth-container input:focus,
 .auth-container select:focus {
     outline: none;
-    border-color: #2d6a4f;
+    border-color: #6d2580;
 }
 
 .auth-container .btn {
     width: 100%;
     padding: 14px;
-    background: #2d6a4f;
+    background: #6d2580;
     color: white;
     border: none;
     border-radius: 8px;
@@ -464,23 +464,23 @@ footer {
 }
 
 .auth-container .btn:hover {
-    background: #1b4332;
+    background: #571c66;
 }
 
 .auth-container .btn:disabled {
-    background: #999;
+    background: #767d99;
     cursor: not-allowed;
 }
 
 .auth-container .toggle-link {
     text-align: center;
     margin-top: 20px;
-    color: #666;
+    color: #5d6480;
     font-size: 14px;
 }
 
 .auth-container .toggle-link a {
-    color: #2d6a4f;
+    color: #6d2580;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -492,7 +492,7 @@ footer {
 
 .password-hint {
     font-size: 12px;
-    color: #999;
+    color: #767d99;
     margin-top: 4px;
 }
 
@@ -506,7 +506,7 @@ footer {
 
 .dashboard-sidebar {
     width: 250px;
-    background: #1a2a3a;
+    background: #35103f;
     color: white;
     padding: 20px;
     position: fixed;
@@ -523,7 +523,7 @@ footer {
 .dashboard-sidebar .logo {
     font-size: 20px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #2d4a5a;
+    border-bottom: 1px solid #571c66;
     margin-bottom: 20px;
 }
 
@@ -544,7 +544,7 @@ footer {
 
 .dashboard-sidebar nav ul li:hover,
 .dashboard-sidebar nav ul li.active {
-    background: #2d4a5a;
+    background: #571c66;
 }
 
 .dashboard-sidebar nav ul li a {
@@ -590,11 +590,11 @@ footer {
 
 .stat-card h3 {
     font-size: 32px;
-    color: #1a2a3a;
+    color: #35103f;
 }
 
 .stat-card p {
-    color: #666;
+    color: #5d6480;
     font-size: 14px;
     margin-top: 4px;
 }
@@ -620,7 +620,7 @@ footer {
         top: 70px;
         left: 0;
         width: 100%;
-        background: #1a2a3a;
+        background: #35103f;
         padding: 20px;
         gap: 15px;
     }
@@ -706,9 +706,9 @@ footer {
    UTILITY CLASSES
    ============================================ */
 .text-center { text-align: center; }
-.text-green { color: #2d6a4f; }
-.text-red { color: #dc3545; }
-.text-muted { color: #666; }
+.text-green { color: #6d2580; }
+.text-red { color: #c73e5a; }
+.text-muted { color: #5d6480; }
 .mt-20 { margin-top: 20px; }
 .mb-20 { margin-bottom: 20px; }
 .p-20 { padding: 20px; }
@@ -743,10 +743,10 @@ footer {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #2d6a4f;
+    background: #6d2580;
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #1b4332;
+    background: #571c66;
 }
